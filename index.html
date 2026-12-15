@@ -1248,6 +1248,246 @@ table.p-table td{overflow:hidden}
   .order-row select{min-height:32px;padding:2px 6px;font-size:14px}
   .order-row .no{font-size:16px}
 }
+
+/* ===== 采配ボタンの配置組み直し＋コンバート ===== */
+.match-main{gap:10px}
+.match-main.decision .situation-card{padding:8px 14px}
+.match-main.decision .diamond{width:84px;height:84px}
+.match-main.decision .b2{top:3px;left:27px}.match-main.decision .b1{top:27px;right:3px}
+.match-main.decision .b3{top:27px;left:3px}.match-main.decision .bH{bottom:3px;left:27px}
+.match-main.decision .base{width:27px;height:27px}
+.match-main.decision .vs .who{padding:7px 10px}
+.match-main.decision .stage-wrap.compact canvas{height:68px}
+.tactic-box{overflow:visible}
+.tactic-head{align-items:center}
+.tactic-head h3{font-size:19px}
+.tactic-scroll{flex:none;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
+.tactic-group{margin-top:8px}
+.tactic-group-label{font-size:12.5px;font-weight:900;color:var(--muted);margin-bottom:5px}
+.atk-main-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.atk-sub-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.def-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:9px;align-items:stretch;margin-top:8px}
+.def-row-label{background:var(--navy);color:#fff;border-radius:11px;padding:7px 10px;
+  display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.def-row-label b{font-size:15px}
+.def-row-label small{font-size:11.5px;color:#cfe0f2;overflow-wrap:anywhere}
+.def-pitch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.def-field-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.tactic-box .opt{min-height:56px;padding:6px 7px;text-align:center;align-items:center;justify-content:center}
+.tactic-box .opt .o-top{justify-content:center;width:100%}
+.tactic-box .opt .o-name{font-size:15.5px;white-space:nowrap}
+.tactic-box .opt .o-desc{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tactic-box .opt.sel{border-color:var(--green);background:#dff3e6;box-shadow:0 0 0 2px var(--green) inset}
+@media (prefers-color-scheme:dark){.tactic-box .opt.sel{background:#24543a}}
+.tactic-box .opt:disabled{opacity:.55}
+.tactic-box .opt:disabled .o-desc{color:var(--red);font-weight:900}
+.detail-slot{height:78px;margin-top:9px;border:2px dashed #d9b93a;border-radius:12px;
+  background:var(--card);padding:8px 11px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.detail-main{font-size:14.5px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.detail-sub{font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.detail-sub .o-risk{color:var(--red);font-weight:800}
+.candidate-title{font-size:13px;font-weight:900;margin-bottom:5px}
+.candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.candidate-grid .bench-chip{min-height:38px;padding:4px 8px;font-size:13.5px;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.candidate-grid .bench-chip small{display:block;font-size:11px}
+.tactic-confirm{margin-top:9px;padding-top:0;background:none}
+.tactic-confirm .big-btn{min-height:56px;font-size:20px}
+.speed-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.speed-group{display:flex;align-items:center;gap:6px}
+.speed-group .lab{font-weight:900;font-size:13px;flex:none}
+.speed-group .speed-btn{flex:1;padding:6px 4px}
+.tag.convert{background:#f3e8fb;border:1px solid #b07fd4;color:#5b2d82}
+@media (prefers-color-scheme:dark){.tag.convert{background:#33244a;color:#d9b8f5}}
+.convert-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.convert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.convert-opt{text-align:center;align-items:center}
+.convert-opt .o-name{font-size:17px}
+.convert-opt .o-desc{font-size:12px;line-height:1.4}
+.convert-note{background:var(--yellow-bg);border:2px solid #e3b800;border-radius:12px;
+  padding:10px 13px;font-weight:700;font-size:14px;line-height:1.5}
+.indiv-row .tag.convert{flex:none}
+@media(min-width:761px) and (max-height:820px){
+  .match-main.decision .stage-wrap.compact canvas{height:60px}
+  .tactic-box .opt{min-height:52px}
+  .detail-slot{height:72px}
+  .tactic-confirm .big-btn{min-height:52px}
+}
+@media(max-width:760px){
+  .wrap.match-decision .next-banner{display:none}
+  .match-main.decision .stage-wrap{display:none}
+  .match-head{gap:6px;margin-bottom:8px}
+  .wrap.match-decision .match-title{display:none}
+  .match-main.decision .situation-card{flex-direction:row;align-items:center;gap:8px;padding:8px 10px}
+  .match-main.decision .diamond-wrap{gap:6px}
+  .match-main.decision .diamond{width:72px;height:72px}
+  .match-main.decision .b2{top:2px;left:22px}.match-main.decision .b1{top:22px;right:2px}
+  .match-main.decision .b3{top:22px;left:2px}.match-main.decision .bH{bottom:2px;left:22px}
+  .match-main.decision .base{width:25px;height:25px}
+  .match-main.decision .outs{font-size:12.5px}
+  .match-main.decision .sit-text{font-size:13px;margin-top:2px}
+  .match-main.decision .vs{gap:5px}
+  .match-main.decision .vs .who{padding:6px 5px}
+  .match-main.decision .vs .who .role{font-size:10.5px}
+  .match-main.decision .vs .who .nm{font-size:14px}
+  .match-main.decision .vs .who .dt{font-size:11px;line-height:1.35}
+  .tactic-box{padding:11px 11px 78px}
+  .tactic-head h3{font-size:17.5px}
+  .atk-main-grid,.atk-sub-grid,.def-pitch-grid,.def-field-grid{grid-template-columns:1fr 1fr}
+  .def-row{grid-template-columns:1fr;gap:5px}
+  .def-row-label{flex-direction:row;align-items:baseline;gap:8px;padding:5px 10px}
+  .tactic-box .opt{min-height:46px;padding:5px 6px}
+  .tactic-box .opt .o-name{font-size:15px}
+  .detail-slot{height:98px;padding:7px 9px}
+  .candidate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .candidate-grid .bench-chip{min-height:36px;padding:3px 4px;font-size:12.5px}
+  .tactic-confirm{position:fixed;left:10px;right:10px;z-index:46;margin:0;
+    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--yellow-bg);border:2px solid #e3b800;border-radius:15px;padding:6px;
+    box-shadow:0 -6px 18px rgba(18,53,91,.22)}
+  .tactic-confirm .big-btn{min-height:54px;font-size:19px}
+  .speed-controls{grid-template-columns:1fr}
+  .convert-grid{grid-template-columns:1fr 1fr}
+}
+
+/* 1366x768でも采配全体が1画面に収まる圧縮 */
+@media(min-width:761px) and (max-height:820px){
+  .match-main.decision .situation-card{padding:6px 12px}
+  .match-main.decision .diamond{width:64px;height:64px}
+  .match-main.decision .b2{top:2px;left:19px}.match-main.decision .b1{top:19px;right:2px}
+  .match-main.decision .b3{top:19px;left:2px}.match-main.decision .bH{bottom:2px;left:19px}
+  .match-main.decision .base{width:24px;height:24px}
+  .match-main.decision .vs .who{padding:5px 9px}
+  .match-main.decision .vs .who .nm{font-size:16px}
+  .match-main.decision .vs .who .dt{font-size:11.5px;line-height:1.3}
+  .match-main.decision .stage-wrap.compact{min-height:0}
+  .match-main.decision .stage-wrap.compact canvas{height:54px}
+  .match-main.decision .stage-caption{font-size:12px;padding:4px 8px;bottom:5px}
+  .match-main.decision .stage-badge{font-size:11px;top:5px}
+  .tactic-box{padding:10px 13px}
+  .tactic-head h3{font-size:17px}
+  .tactic-group{margin-top:5px}
+  .tactic-group-label{font-size:12px;margin-bottom:3px}
+  .def-row{margin-top:5px}
+  .tactic-box .opt{min-height:47px;padding:4px 6px}
+  .detail-slot{height:62px;margin-top:7px;padding:6px 9px}
+  .detail-main{font-size:13.5px}
+  .detail-sub{font-size:12px}
+  .candidate-title{font-size:12px;margin-bottom:3px}
+  .candidate-grid .bench-chip{min-height:32px}
+  .tactic-confirm{margin-top:7px}
+  .tactic-confirm .big-btn{min-height:48px;font-size:18px}
+}
+@media(max-width:760px){
+  .tabs{flex-wrap:nowrap}
+  .tab{flex:1 1 0;min-width:0;font-size:11px;padding:7px 0;white-space:nowrap;overflow:hidden}
+  .tab .badge{display:none}
+  .match-main.decision .situation-card{flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px}
+  .match-main.decision .diamond-wrap{flex:none;gap:10px}
+  .match-main.decision .diamond{width:64px;height:64px}
+  .match-main.decision .b2{top:2px;left:19px}.match-main.decision .b1{top:19px;right:2px}
+  .match-main.decision .b3{top:19px;left:2px}.match-main.decision .bH{bottom:2px;left:19px}
+  .match-main.decision .base{width:24px;height:24px}
+  .match-main.decision .vs{width:100%}
+  .match-main.decision .vs .who{min-width:0}
+  .match-main.decision .vs .who .dt{overflow-wrap:anywhere}
+  .tactic-box{padding:10px 10px 72px}
+  .tactic-group{margin-top:6px}
+  .tactic-group-label{margin-bottom:3px}
+  .atk-main-grid,.atk-sub-grid,.def-pitch-grid,.def-field-grid{gap:6px}
+  .tactic-box .opt{min-height:46px;padding:4px 5px}
+  .tactic-box .opt .o-name{line-height:1.2}
+  .tactic-box .opt .o-desc{line-height:1.25}
+  .def-row{margin-top:6px;gap:4px}
+  .def-row-label{padding:4px 9px}
+  .detail-slot{height:88px;margin-top:7px}
+  .candidate-grid .bench-chip{min-height:34px}
+  .tactic-confirm .big-btn{min-height:50px}
+}
+
+@media(max-width:760px){
+  .tab{font-size:10.5px;letter-spacing:-.5px}
+  .tab:nth-child(1){flex-grow:3}.tab:nth-child(2){flex-grow:2.2}
+  .tab:nth-child(3){flex-grow:4}.tab:nth-child(4){flex-grow:2.2}
+  .tab:nth-child(5){flex-grow:4}.tab:nth-child(6){flex-grow:4}
+  .tab:nth-child(7){flex-grow:5}.tab:nth-child(8){flex-grow:3.2}
+  .tab:nth-child(9){flex-grow:3.2}
+  .detail-slot{height:98px}
+  .candidate-title{font-size:12px;margin-bottom:3px}
+  .candidate-grid{gap:5px}
+  .candidate-grid .bench-chip{min-height:30px;padding:2px 3px;font-size:12px;line-height:1.2}
+  .candidate-grid .bench-chip small{font-size:10px}
+}
+
+@media(max-width:760px){
+  .wrap.match-decision .tab{min-height:40px;padding:5px 0}
+  .wrap.match-decision .scoreboard{padding:6px 5px}
+  .wrap.match-decision .scoreboard th,.wrap.match-decision .scoreboard td{padding:2px 1px;font-size:11.5px}
+  .match-main.decision .situation-card{gap:6px;padding:7px 9px}
+  .match-main.decision .diamond{width:56px;height:56px}
+  .match-main.decision .b2{top:1px;left:16px}.match-main.decision .b1{top:16px;right:1px}
+  .match-main.decision .b3{top:16px;left:1px}.match-main.decision .bH{bottom:1px;left:16px}
+  .match-main.decision .base{width:22px;height:22px}
+  .match-main.decision .vs .who{padding:5px 4px}
+  .match-main.decision .vs .who .nm{font-size:13.5px}
+  .match-main.decision .vs .who .dt{font-size:10.5px}
+  .detail-slot{height:124px}
+  .candidate-grid .bench-chip{min-height:44px;font-size:12.5px}
+  .candidate-grid .bench-chip small{font-size:10.5px}
+  .def-pitch-grid .opt,.def-field-grid .opt{min-height:44px}
+}
+
+@media(max-width:760px){
+  /* 采配中はタブを隠して、作戦・候補・決定ボタンを1画面に収める */
+  .wrap.match-decision .subbar{display:none}
+  .detail-slot{height:64px;scroll-margin-bottom:78px}
+  .detail-slot.candidate{height:124px}
+  .detail-main{font-size:13px}
+  .detail-sub{font-size:11.5px}
+}
+
+@media(max-width:760px){
+  .match-main.decision .tactic-box{padding:8px 10px}
+  .match-main.decision .opt{padding:3px 4px}
+  .match-main.decision .opt .on{font-size:14.5px;line-height:1.2}
+  .match-main.decision .opt .od{font-size:10.5px;line-height:1.2}
+  .match-main.decision .tactic-group-label{margin:4px 0 3px;font-size:12.5px}
+  .match-main.decision .def-group-label{margin:4px 0 3px;font-size:12.5px}
+  .wrap.match-decision .scoreboard{padding:4px 5px}
+  .wrap.match-decision .scoreboard th,.wrap.match-decision .scoreboard td{padding:1.5px 1px}
+  .match-main.decision .situation-card{padding:6px 9px}
+  .match-main.decision .vs .who{padding:4px}
+  .match-main.decision .base span{font-size:8px}
+  .detail-slot{height:60px}
+  .detail-slot.candidate{height:124px}
+}
+
+@media(max-width:760px){
+  .match-main.decision .def-pitch-grid .opt,.match-main.decision .def-field-grid .opt{min-height:44px;padding:2px 4px}
+  .match-main.decision .def-group-label{margin:3px 0 2px;font-size:12px}
+  .detail-slot{height:56px}
+  .detail-slot.candidate{height:124px}
+}
+
+@media(max-width:760px){
+  .match-main.decision .tactic-head{font-size:16px;margin-bottom:2px}
+  .match-main.decision .def-group-label{padding:2px 8px}
+  .match-main.decision .situation-card{gap:4px}
+  .match-main.decision .vs .who .dt{line-height:1.25}
+  .detail-slot{height:52px;margin-top:5px;padding:5px 8px}
+  .detail-slot.candidate{height:124px}
+  .detail-main{font-size:12.5px}
+  .detail-sub{font-size:11px;line-height:1.35}
+}
+
+@media(max-width:760px){
+  .match-main.decision .tactic-box{padding:6px 10px}
+  .match-main.decision .atk-main-grid,.match-main.decision .atk-sub-grid,
+  .match-main.decision .def-pitch-grid,.match-main.decision .def-field-grid{gap:4px}
+  .match-main.decision .vs .who{padding:3px}
+  .detail-slot{height:64px}
+  .detail-slot.candidate{height:124px}
+}
 </style>
 </head>
 <body>
@@ -1468,7 +1708,7 @@ var ui = { schoolInput:"青空高校", uniIdx:0, filter:"all", sort:"grade", ope
            selPit:"pitch", selBat:"bat", regionIdx:1, atkTactic:"hit", defPitch:"straight", defField:"normal",
            pinchId:null, pinchRunnerId:null, reliefId:null,
            density:"normal", matchSpeed:"half", autoPolicy:"balance", sound:false,
-           indivOpen:{}, lineupInfo:null };
+           indivOpen:{}, lineupInfo:null, convertPlayerId:null, convertTarget:null };
 var pidSeq = 1;
 var clearRecords = {}; /* 地方ごとの最短優勝年数（セーブコードにも含まれる） */
 var lastLogLen = 0;
@@ -1489,7 +1729,7 @@ function newPlayer(grade, pos, isPitcher, bonus){
     strength: isPitcher ? pick(Object.keys(STRENGTHS_PIT)) : pick(Object.keys(STRENGTHS_BAT)),
     traj: pickWeighted([[1,22],[2,30],[3,30],[4,18]]),
     motivation: ri(45,75), fatigue: ri(10,35), injury: 0, scouted:false,
-    stats:emptyStats(), career:emptyStats(), indivTrain:"normal",
+    stats:emptyStats(), career:emptyStats(), indivTrain:"normal", subPos:null, convert:null, pitPeak:null, batPeak:null,
     ab: {
       meet: ab(isPitcher?-14:2), power: ab((isPitcher?-12:0)+(bonus.powerStam||0)), speed: ab(0),
       field: ab(pos==="捕"||pos==="遊"||pos==="二"?4:0), arm: ab(isPitcher?6:(pos==="捕"||pos==="右"?4:0)),
@@ -1595,6 +1835,133 @@ function teamRatings(){
 function pitScore(p){ return p.ab.velo*0.42+p.ab.control*0.38+p.ab.stamina*0.20; }
 function batScore(p){ return p.ab.meet*0.55+p.ab.power*0.30+p.ab.speed*0.15; }
 function playerScore(p){ return p.isPitcher? pitScore(p) : batScore(p); }
+
+/* ---------- コンバート（ポジション転向：4週間・守備練習のみ） ---------- */
+var POS_LIST=["投","捕","一","二","三","遊","左","中","右"];
+var POS_LABEL={"投":"投手","捕":"捕手","一":"一塁","二":"二塁","三":"三塁","遊":"遊撃","左":"左翼","中":"中堅","右":"右翼"};
+function posCategory(pos){
+  if(pos==="投")return "pitcher";
+  if(pos==="捕")return "catcher";
+  if(["一","二","三","遊"].indexOf(pos)>=0)return "infield";
+  return "outfield";
+}
+function convertDrop(from,to){
+  if(from===to)return 0;
+  if(from==="投"||to==="投")return 8;
+  if(to==="捕")return 9;
+  if(from==="捕")return 7;
+  var cf=posCategory(from), ct=posCategory(to);
+  if(cf===ct){
+    if(cf==="outfield")return 3;
+    if(to==="一")return 3;
+    if(from==="一")return 6;
+    return 4;
+  }
+  if(from==="一"||to==="一")return 5;
+  return 6;
+}
+function convertPrediction(pl,to){
+  var drop=convertDrop(pl.pos,to);
+  var pred={from:pl.pos,to:to,drop:drop,
+    field:clamp(Math.round((pl.ab.field-drop)*10)/10,10,99)};
+  if(to==="投"){
+    pred.velo=clamp(Math.round((pl.ab.arm*0.75+pl.ab.speed*0.15+pl.ab.field*0.10-6)*10)/10,10,99);
+    pred.control=clamp(Math.round((pl.ab.field*0.55+pl.ab.meet*0.25+pl.ab.stamina*0.20-6)*10)/10,10,99);
+    if(pl.pitPeak){ /* 転向の繰り返しで水増ししない */
+      pred.velo=Math.min(pred.velo,clamp(pl.pitPeak.velo-2,10,99));
+      pred.control=Math.min(pred.control,clamp(pl.pitPeak.control-2,10,99));
+    }
+  }
+  if(pl.pos==="投"){
+    pred.meet=clamp(Math.round((pl.ab.control*0.45+pl.ab.field*0.30+pl.ab.speed*0.25-6)*10)/10,10,99);
+    pred.power=clamp(Math.round((pl.ab.velo*0.45+pl.ab.arm*0.30+pl.ab.stamina*0.25-6)*10)/10,10,99);
+    if(pl.batPeak){
+      pred.meet=Math.min(pred.meet,clamp(pl.batPeak.meet-2,10,99));
+      pred.power=Math.min(pred.power,clamp(pl.batPeak.power-2,10,99));
+    }
+  }
+  return pred;
+}
+function posFitPenalty(pl,pos){
+  if(!pl||pl.pos===pos)return 0;
+  if(pl.subPos===pos)return 4;
+  if(pl.convert&&pl.convert.to===pos)return 8;
+  if(pos==="投"||pl.pos==="投")return 14;
+  if(pos==="捕"||pl.pos==="捕")return 12;
+  return posCategory(pl.pos)===posCategory(pos)?6:10;
+}
+function effectiveField(pl,pos){ return clamp(pl.ab.field-posFitPenalty(pl,pos),5,99); }
+function posFitLabel(pl,pos){
+  if(pl.pos===pos)return "本職";
+  if(pl.subPos===pos)return "サブ適性（守備-4）";
+  if(pl.convert&&pl.convert.to===pos)return "コンバート中（完了まで守備-8）";
+  return "適性外（守備-"+posFitPenalty(pl,pos)+"）";
+}
+function convertBadgeHTML(pl){
+  if(!pl.convert)return "";
+  return '<span class="tag convert">コンバート中：'+pl.convert.to+'へ 残り'+pl.convert.weeksLeft+'週</span>';
+}
+function startConvert(id,to){
+  var pl=playerById(id);
+  if(!pl||pl.convert||POS_LIST.indexOf(to)<0||to===pl.pos)return false;
+  var pred=convertPrediction(pl,to);
+  pl.convert={from:pl.pos,to:to,weeksLeft:4,drop:pred.drop,
+    startField:pl.ab.field,predicted:pred};
+  return true;
+}
+function cancelConvert(id){
+  var pl=playerById(id);
+  if(!pl||!pl.convert)return false;
+  pl.convert=null;
+  return true;
+}
+function completeConvert(pl,report){
+  var cv=pl.convert; if(!cv)return;
+  var pred=cv.predicted||convertPrediction(pl,cv.to);
+  var oldPos=pl.pos, pitcherInvolved=(oldPos==="投"||cv.to==="投");
+  if(oldPos==="投")pl.pitPeak={velo:pl.ab.velo,control:pl.ab.control};
+  if(cv.to==="投")pl.batPeak={meet:pl.ab.meet,power:pl.ab.power};
+  pl.subPos=oldPos;
+  pl.pos=cv.to;
+  pl.isPitcher=(cv.to==="投");
+  pl.ab.field=pred.field;
+  if(pred.velo!==undefined)pl.ab.velo=pred.velo;
+  if(pred.control!==undefined)pl.ab.control=pred.control;
+  if(pred.meet!==undefined)pl.ab.meet=pred.meet;
+  if(pred.power!==undefined)pl.ab.power=pred.power;
+  if(pitcherInvolved){
+    pl.strength=pl.isPitcher?pick(Object.keys(STRENGTHS_PIT)):pick(Object.keys(STRENGTHS_BAT));
+  }
+  pl.convert=null;
+  var note="";
+  if(Array.isArray(G.lineupOrder)){
+    var entry=null;
+    G.lineupOrder.forEach(function(e){ if(e.id===pl.id)entry=e; });
+    if(entry&&pitcherInvolved){
+      G.lineupOrder=null;
+      note="オーダーは自動編成に戻した。";
+    }else if(entry&&entry.pos===oldPos){
+      note="オーダーは"+oldPos+"のまま（サブ適性）。";
+    }
+    if(!entry&&Array.isArray(G.benchIds)&&G.benchIds.indexOf(pl.id)<0)G.benchIds.push(pl.id);
+  }
+  var text=pl.name+"（"+pl.grade+"年）のコンバート完了："+oldPos+"→"+cv.to+
+    "。守備"+Math.floor(pred.field)+"（"+rankOf(pred.field)+"）、元位置はサブ適性。"+note;
+  if(report&&report.conversions)report.conversions.push(text);
+  addNews("コンバート完了",text);
+}
+function lineupFieldAvg(){
+  if(!M||!M.lineup)return teamRatings().field;
+  var vals=[];
+  M.lineup.forEach(function(l){
+    if(l.pos==="投")return;
+    var pl=playerById(l.id);
+    if(pl)vals.push(effectiveField(pl,l.pos));
+  });
+  if(!vals.length)return teamRatings().field;
+  return vals.reduce(function(a,b){return a+b;},0)/vals.length;
+}
+
 
 /* ---------- 人間関係（仲良し／ライバル／対立）と主将 ---------- */
 function relsOf(id){
@@ -2431,9 +2798,10 @@ function setIndivTrain(id,val,silent){
 }
 function predictedFatigue(pl){
   if(pl.injury>0) return Math.max(0,pl.fatigue-30);
-  var menu=G.campPlanned? (pl.isPitcher?CAMP_PIT:CAMP_BAT)
+  var menu=pl.convert? trainMenu(pl.isPitcher?TRAIN_PIT:TRAIN_BAT,"field")
+    : G.campPlanned? (pl.isPitcher?CAMP_PIT:CAMP_BAT)
     : trainMenu(pl.isPitcher?TRAIN_PIT:TRAIN_BAT, pl.isPitcher?ui.selPit:ui.selBat);
-  var indiv=pl.indivTrain||"normal";
+  var indiv=pl.convert? "normal" : (pl.indivTrain||"normal");
   var d=menu.fatigue;
   if(indiv==="rest") d=-45;
   else if(indiv==="light") d=menu.fatigue*0.45-10;
@@ -2451,14 +2819,16 @@ function indivBoxHTML(isPitcher){
       : pred>=72? '<span class="fat-warn">来週'+pred+'</span>'
       : '<span class="fat-ok">来週'+pred+'</span>';
     return '<div class="indiv-row"><span class="nm">'+esc(pl.name)+' <small>'+pl.grade+'年・'+pl.pos+
-      ' 疲労'+Math.floor(pl.fatigue)+'</small></span>'+warn+
-      '<select aria-label="'+esc(pl.name)+'の個別調整" onchange="setIndivTrain('+pl.id+',this.value)" '+(pl.injury>0?"disabled":"")+'>'+
+      ' 疲労'+Math.floor(pl.fatigue)+'</small></span>'+(pl.convert?convertBadgeHTML(pl):"")+warn+
+      '<select aria-label="'+esc(pl.name)+'の個別調整" onchange="setIndivTrain('+pl.id+',this.value)" '+
+      ((pl.injury>0||pl.convert)?"disabled":"")+'>'+
+      (pl.convert? '<option value="normal" selected>守備固定</option>' :
       ["normal","light","rest","hard"].map(function(v){
         return '<option value="'+v+'"'+((pl.indivTrain||"normal")===v?" selected":"")+'>'+INDIV_LABEL[v]+'</option>';
-      }).join("")+'</select></div>';
+      }).join(""))+'</select></div>';
   }
   var attn=list.filter(function(pl){
-    return pl.injury>0||predictedFatigue(pl)>=72||(pl.indivTrain&&pl.indivTrain!=="normal");
+    return pl.convert||pl.injury>0||predictedFatigue(pl)>=72||(pl.indivTrain&&pl.indivTrain!=="normal");
   });
   var rest=list.filter(function(pl){ return attn.indexOf(pl)<0; });
   var key=isPitcher?"pit":"bat";
@@ -2477,7 +2847,7 @@ function applyTraining(){
   var pitMenu=camp?CAMP_PIT:trainMenu(TRAIN_PIT,ui.selPit);
   var batMenu=camp?CAMP_BAT:trainMenu(TRAIN_BAT,ui.selBat);
   var report={pitMenu:pitMenu.name, batMenu:batMenu.name, growth:[], revealed:[], injuries:[], recovered:[], funds:null, relEvents:[],
-    camp:camp, weather:G.weather?G.weather.label:"", weatherPct:Math.round((1-weatherMult())*100)};
+    conversions:[], camp:camp, weather:G.weather?G.weather.label:"", weatherPct:Math.round((1-weatherMult())*100)};
   G.players.forEach(function(p){
     if(p.injury>0){
       var heal=1+(facLv("clinic")>=3?1:(facLv("clinic")===2&&Math.random()<0.5?1:0));
@@ -2485,8 +2855,11 @@ function applyTraining(){
       if(p.injury===0) report.recovered.push(p.name);
       return;
     }
-    var menu=p.isPitcher?pitMenu:batMenu;
-    var indiv=p.indivTrain||"normal";
+    var converting=!!p.convert;
+    var menu=converting? trainMenu(p.isPitcher?TRAIN_PIT:TRAIN_BAT,"field")
+      : (p.isPitcher?pitMenu:batMenu);
+    var indiv=converting? "normal" : (p.indivTrain||"normal");
+    var playerCamp=camp&&!converting;
     p.fatigue=clamp(p.fatigue-4,0,100); /* 疲労の自然回復（週の初めに少し戻る） */
     var mult=TALENT_MULT[p.talent]*1.25;
     if(indiv==="rest") mult=0;
@@ -2497,10 +2870,11 @@ function applyTraining(){
     if(relsOf(p.id).some(function(r){return r.type==="rival";})) mult*=1.08; /* ライバルがいると伸びる */
     mult*= 0.75 + p.motivation/200;               /* やる気 50で1.0 */
     mult*= weatherMult();                          /* 雨・雪と室内練習場 */
-    if(camp) mult*=1.65;                           /* 合宿は伸びが大きい */
+    if(playerCamp) mult*=1.65;                     /* 合宿は伸びが大きい（コンバート中は守備練習のみ） */
     if(p.fatigue>75) mult*=0.6; else if(p.fatigue>55) mult*=0.85;
     var bestGain=0,bestKey=null;
     Object.keys(menu.gains).forEach(function(k){
+      if(converting&&k==="field") return; /* 転向先の守備習得中：完了時に予測値へ */
       var before=p.ab[k];
       var gain=menu.gains[k]*mult*trainingKeyMult(p,k)*clamp((102-before)/62,0.12,1.25)*rf(0.8,1.2);
       p.ab[k]=clamp(before+gain,10,99);
@@ -2533,7 +2907,7 @@ function applyTraining(){
     if(p.fatigue>65) risk=(p.fatigue-65)/35*0.11*(1.25-p.ab.dura/100);
     if(p.personality==="努力家") risk*=1.5;
     risk*=1-(facLv("weight")-1)*0.25; /* ウェイトルームでケガしにくい */
-    if(camp) risk*=1.35;              /* 合宿は疲労がたまりやすい */
+    if(playerCamp) risk*=1.35;        /* 合宿は疲労がたまりやすい */
     if(menu.id==="rest"||indiv==="rest") risk=0;
     if(indiv==="light") risk*=0.4;
     if(indiv==="hard") risk*=1.9;
@@ -2548,6 +2922,11 @@ function applyTraining(){
         p.talentKnown=true;
         report.revealed.push(p);
       }
+    }
+    /* コンバート進行（ケガで練習できない週は上の分岐で止まる） */
+    if(p.convert){
+      p.convert.weeksLeft--;
+      if(p.convert.weeksLeft<=0) completeConvert(p,report);
     }
   });
   /* ムードメーカー効果 */
@@ -2568,7 +2947,7 @@ function applyTraining(){
   return report;
 }
 function restRiskyAndAdvance(){
-  G.players.forEach(function(pl){ if(healthy(pl)&&pl.fatigue>=75) pl.indivTrain="rest"; });
+  G.players.forEach(function(pl){ if(healthy(pl)&&!pl.convert&&pl.fatigue>=75) pl.indivTrain="rest"; });
   advanceFourWeeks(true);
 }
 function advanceWeekTraining(){
@@ -2599,7 +2978,7 @@ function advanceFourWeeks(force){
       return;
     }
   }
-  var agg={growth:[],revealed:[],injuries:[],recovered:[],relEvents:[],funds:null,weeks:0};
+  var agg={growth:[],revealed:[],injuries:[],recovered:[],relEvents:[],conversions:[],funds:null,weeks:0};
   while(agg.weeks<4&&!scheduledMatch(G.week)){
     var r=applyTraining();
     agg.growth=agg.growth.concat(r.growth);
@@ -2607,6 +2986,7 @@ function advanceFourWeeks(force){
     agg.injuries=agg.injuries.concat(r.injuries);
     agg.recovered=agg.recovered.concat(r.recovered);
     agg.relEvents=agg.relEvents.concat(r.relEvents||[]);
+    agg.conversions=agg.conversions.concat(r.conversions||[]);
     if(r.funds)agg.funds=r.funds;
     agg.weeks++;
     G.pendingMatch=null; G.lastResult=null;
@@ -2627,6 +3007,7 @@ function advanceFourWeeks(force){
   if(G.offer){
     items.push('<li><b>'+esc(G.offer.name)+'からオファー</b></li>');
   }
+  agg.conversions.forEach(function(g){items.push('<li><b>コンバート完了</b> '+esc(g)+'</li>');});
   agg.growth.slice(0,5).forEach(function(g){items.push('<li><span class="up">成長</span> '+esc(g)+'</li>');});
   agg.revealed.forEach(function(pl){
     items.push('<li>'+((pl.talent==="S"||pl.talent==="A")?'<span class="up">逸材発見！</span> ':"判明 ")+
@@ -2752,9 +3133,11 @@ function recommendedLineup(){
   poss.forEach(function(pos){
     var cands=pool.filter(function(p){return !usedIds[p.id];});
     cands.sort(function(a,b){
-      var sa=(a.pos===pos?22:0)+a.ab.field*0.7+a.ab.arm*0.3+batScore(a)*0.35;
-      var sb=(b.pos===pos?22:0)+b.ab.field*0.7+b.ab.arm*0.3+batScore(b)*0.35;
-      return sb-sa;
+      function fitScore(x){
+        var bonus=x.pos===pos?22:x.subPos===pos?14:(x.convert&&x.convert.to===pos)?6:0;
+        return bonus+effectiveField(x,pos)*0.7+x.ab.arm*0.3+batScore(x)*0.35;
+      }
+      return fitScore(b)-fitScore(a);
     });
     if(cands.length){ var c=cands[0]; usedIds[c.id]=1;
       chosen.push({id:c.id,name:c.name,pos:pos,grade:c.grade}); }
@@ -2849,7 +3232,7 @@ function whyChosen(pl,pos){
   if(pos==="投") parts.push("投手能力 "+Math.floor(pitScore(pl))+"（球速"+rankOf(pl.ab.velo)+"・制球"+rankOf(pl.ab.control)+"）");
   else{
     parts.push("打撃 "+Math.floor(batScore(pl))+"（ミート"+rankOf(pl.ab.meet)+"・パワー"+rankOf(pl.ab.power)+"）");
-    parts.push(pl.pos===pos? "本職の守備位置" : "本職は"+pl.pos+"（守備"+rankOf(pl.ab.field)+"）");
+    parts.push(posFitLabel(pl,pos)+"（本職"+pl.pos+(pl.subPos?"・サブ"+pl.subPos:"")+"、実効守備"+Math.floor(effectiveField(pl,pos))+"）");
   }
   if(pl.injury>0) parts.push("⚠ケガ中（あと約"+pl.injury+"週）出場すると能力が落ちます");
   else if(pl.fatigue>=75) parts.push("⚠疲労"+Math.floor(pl.fatigue)+"（限界に近い）");
@@ -2867,13 +3250,16 @@ function lineupHTML(){
   var playerOpts=function(selId){
     return G.players.slice().sort(function(a,b){return playerScore(b)-playerScore(a);}).map(function(pl){
       return '<option value="'+pl.id+'"'+(pl.id===selId?" selected":"")+'>'+
-        esc(pl.name)+'（'+pl.grade+'年・'+pl.pos+(pl.injury>0?"・ケガ":pl.fatigue>=75?"・疲労大":"")+'）</option>';
+        esc(pl.name)+'（'+pl.grade+'年・'+pl.pos+(pl.subPos?"/サブ"+pl.subPos:"")+(pl.convert?"→"+pl.convert.to+"転向中":"")+(pl.injury>0?"・ケガ":pl.fatigue>=75?"・疲労大":"")+'）</option>';
     }).join("");
   };
   var rows=order.map(function(e,i){
     var pl=playerById(e.id);
+    var fitPen=posFitPenalty(pl,e.pos);
     var warn=pl.injury>0? '<span class="warn-ic">⚠ケガ</span>'
       : pl.fatigue>=75? '<span class="warn-ic">⚠疲労'+Math.floor(pl.fatigue)+'</span>'
+      : fitPen>=8? '<span class="warn-ic">⚠'+esc(posFitLabel(pl,e.pos))+'</span>'
+      : fitPen>0? '<span class="score-ic">'+esc(posFitLabel(pl,e.pos))+'</span>'
       : !pl.talentKnown? '<span class="score-ic">能力？</span>' : "";
     var score='<span class="score-ic">'+(e.pos==="投"?"投手"+Math.floor(pitScore(pl)):"打撃"+Math.floor(batScore(pl)))+'</span>';
     return '<div class="order-row"><span class="no">'+(i+1)+'</span>'+
@@ -2895,7 +3281,7 @@ function lineupHTML(){
   var benchRows=bench.map(function(pl){
     var on=!G.benchIds||G.benchIds.indexOf(pl.id)>=0;
     return '<div class="bench-row"><span class="p-pos">'+pl.pos+'</span><span class="nm">'+esc(pl.name)+
-      ' <small>'+pl.grade+'年・'+(pl.isPitcher?"投手"+Math.floor(pitScore(pl)):"打撃"+Math.floor(batScore(pl)))+
+      ' <small>'+pl.grade+'年・'+(pl.subPos?"サブ"+pl.subPos+"・":"")+(pl.convert?pl.convert.to+"へ転向中・":"")+(pl.isPitcher?"投手"+Math.floor(pitScore(pl)):"打撃"+Math.floor(batScore(pl)))+
       (pl.injury>0?"・⚠ケガ":pl.fatigue>=75?"・⚠疲労大":"")+'</small></span>'+
       '<button class="mini-btn '+(on?"green":"plain")+'" style="flex:none;min-height:34px;padding:4px 12px" onclick="toggleBench('+pl.id+')">'+
       (on?"ベンチ入り":"ベンチ外")+'</button></div>';
@@ -3293,7 +3679,7 @@ function resolveAtBatInner(isUs, tactic){
       if(slotPos==="投") M.needNewPitcher=true;
       addLog("代打・"+sub.name+"（"+sub.grade+"年・強み："+(sub.talentKnown?sub.strength:"？")+"）が"+oldName+
         "に代わって"+(idx+1)+"番・"+slotPos+"に入る。"+
-        (sub.pos===slotPos?"守備も本職で安心。":"本職は"+sub.pos+"のため、守備位置の適性には不安が残る。")+
+        "守備は"+posFitLabel(sub,slotPos)+"。"+
         (slotPos==="投"?"次の守備では新しい投手が必要になる。":""),true);
     }
     tactic={atk:"hit"};
@@ -3314,7 +3700,7 @@ function resolveAtBatInner(isUs, tactic){
         M.lineup[slotIdx]={id:subR.id,name:subR.name,pos:slotPos2,grade:subR.grade};
         if(slotPos2==="投") M.needNewPitcher=true;
         slotNote="打順は"+(slotIdx+1)+"番・"+slotPos2+"を引き継ぐ（元の走者は戻れない）。"+
-          (subR.pos===slotPos2?"":"本職は"+subR.pos+"のため守備適性には不安。");
+          "守備は"+posFitLabel(subR,slotPos2)+"。";
       }
       addLog("代走・"+subR.name+"（走力"+rankOf(subR.ab.speed)+"）が"+(oldR?oldR.name:"ランナー")+"に代わって"+(lead+1)+"塁へ。"+slotNote,true);
     }
@@ -3457,7 +3843,7 @@ function resolveAtBatInner(isUs, tactic){
     case "hr": runs=advanceRunners("hr",bSpeed,isUs,res.fieldType,batter);
       text=batterName+"のホームラン！！"; if(isUs){M.hitsUs++; ms(batter.id).h++; ms(batter.id).hr++;} else M.hitsOpp++; break;
     default: /* 凡打：エラー・ゲッツー・犠牲フライ等の判定 */
-      var fieldAvg=isUs? M.opp.field : teamRatings().field;
+      var fieldAvg=isUs? M.opp.field : lineupFieldAvg();
       var errP=clamp(0.035-(fieldAvg-50)/900,0.008,0.07);
       if(!isUs){
         var pairsE=lineupRelPairs(M.lineup);
@@ -4245,9 +4631,19 @@ function playerRowHTML(p){
       '<div class="d-item"><b>強み</b>'+(p.talentKnown?p.strength:"？")+'：'+strDesc+'</div>'+
       '<div class="d-item"><b>弾道・伸び</b>弾道'+p.traj+'（'+TRAJ[p.traj]+'）／伸び '+(p.talentKnown?p.talent:"？")+'</div>'+
       '<div class="d-item"><b>人間関係</b>'+relText+'</div>'+
+      '<div class="d-item"><b>守備位置</b>本職 '+POS_LABEL[p.pos]+
+        (p.subPos?'／サブ '+POS_LABEL[p.subPos]+'（守備-4）':"")+
+        (p.convert?'／'+POS_LABEL[p.convert.to]+'へコンバート中（残り'+p.convert.weeksLeft+'週）':"")+'</div>'+
       '<div class="d-item"><b>成績</b>'+statsLineHTML(p)+'</div>'+
       (isCaptain? '<div class="d-item"><b>主将</b>やる気が全体に伝わり、対立の面談を自動で行う</div>' : "")+
-      '</div></td></tr>';
+      '</div>'+
+      (p.convert
+        ? '<div class="convert-actions">'+convertBadgeHTML(p)+
+          '<span>守備練習のみ（ケガ中は進まない）</span>'+
+          '<button class="mini-btn plain" style="flex:none" onclick="showCancelConvertModal('+p.id+')">コンバートを中止</button></div>'
+        : '<div class="convert-actions"><button class="mini-btn" style="flex:none" onclick="showConvertModal('+p.id+')">コンバート（守備位置を変える）</button>'+
+          '<span>4週間・守備練習のみ</span></div>')+
+      '</td></tr>';
   }
   var score=p.talentKnown? rankBadge(playerScore(p))+" "+Math.floor(playerScore(p)) : "？";
   return '<tr'+(p.injury>0?' class="injured"':"")+'>'+
@@ -4255,7 +4651,8 @@ function playerRowHTML(p){
     '<td class="c-name p-name-cell"><b>'+esc(p.name)+'</b><span class="p-grade">'+p.grade+'年</span>'+
       (isCaptain?' <span class="tag captain">主将</span>':"")+
       (p.scouted?' <span class="tag scout">スカウト</span>':"")+
-      (p.injury>0?' <span class="tag inj">ケガ約'+p.injury+'週</span>':"")+'</td>'+
+      (p.injury>0?' <span class="tag inj">ケガ約'+p.injury+'週</span>':"")+
+      (p.convert?' '+convertBadgeHTML(p):"")+'</td>'+
     '<td class="c-score" data-label="総合">'+score+'</td>'+
     '<td class="cond-cell c-cond" data-label="やる気">'+motivLabel(p.motivation)+' '+Math.floor(p.motivation)+meterHTML(p.motivation,"#e07b24")+'</td>'+
     '<td class="cond-cell c-cond" data-label="疲労">'+fatigueShort(p.fatigue)+' '+Math.floor(p.fatigue)+meterHTML(p.fatigue,p.fatigue>=75?"var(--red)":"#3a7bd5")+'</td>'+
@@ -4658,7 +5055,8 @@ function helpHTML(){
     '<p><b>読み合い</b>：相手は打者の強み・弾道や前の采配傾向で警戒を変える。攻撃画面の相手傾向を材料に作戦を変えよう。代打・代走・投手交代は打順を引き継ぎ、交代した選手は戻れない。</p>'+
     '<p>選手成績・卒業生名鑑・対戦履歴・MVPは「大会」タブと選手詳細に残る。</p>')+
   sec("オーダーと個別練習",
-    '<p>「オーダー」で打順・守備位置・先発・ベンチを決められる（次試合にも引き継ぎ）。ホームでは選手ごとに<b>休養・軽め・通常・特訓</b>を指定でき、来週の疲労予測が出る。</p>')+
+    '<p>「オーダー」で打順・守備位置・先発・ベンチを決められる（次試合にも引き継ぎ）。ホームでは選手ごとに<b>休養・軽め・通常・特訓</b>を指定でき、来週の疲労予測が出る。</p>'+
+    '<p><b>コンバート</b>は選手詳細から。4週間その選手は守備練習のみ（ケガ中は止まる）で、完了後は守備が少し落ち、元位置はサブ適性として残る。</p>')+
   sec("大会の日程",
     '<p>大会は連戦。センバツ4月上旬、地方大会7月中、甲子園8月、秋9月下旬〜10月。同じ週に2試合のこともある。</p>')+
   sec("セーブ",
@@ -4724,7 +5122,7 @@ function vsHTML(){
   return '<div class="vs">'+batterCard+'<div class="vs-mid">VS</div>'+pitcherCard+'</div>';
 }
 
-function atkHintHTML(){
+function atkHintText(){
   var b=curBatterUs(), op=M.opp.pitcher, hints=[];
   if(b.talentKnown){
     if(b.strength==="引っ張り") hints.push("引っ張り持ち：内角に強い");
@@ -4740,7 +5138,7 @@ function atkHintHTML(){
   if(op.strength==="奪三振") hints.push("相手は奪三振持ち");
   if(isClutch()&&b.motivation>=68) hints.push("🔥爆発の可能性");
   hints.push(oppTendencyText());
-  return '<div class="hint-line">💡 '+hints.slice(0,2).map(esc).join(" ／ ")+'</div>';
+  return hints.slice(0,2).join(" ／ ");
 }
 function stealEstimate(){
   syncRunners();
@@ -4764,51 +5162,56 @@ function atkTacticHTML(){
       {id:"hit",name:"ヒット狙い",short:"安定",eff:"バランス型。ヒットが出やすい",risk:"大きな当たりは出にくい",dis:false},
       {id:"strong",name:"強振",short:"長打狙い",eff:"長打・本塁打を狙う"+(b.traj===4?"（弾道4と相性◎）":""),risk:"三振が増える",dis:false},
       {id:"wait",name:"待て",short:"四球狙い",eff:"四球狙い"+(b.strength==="選球眼"?"（選球眼と相性◎）":""),risk:"見逃し三振のリスク",dis:false},
-      {id:"first",name:"初球ねらい",short:"甘い球を長打",eff:"甘い初球を長打に",risk:"早打ちの凡打リスク",dis:false},
-      {id:"bunt",name:"送りバント",short:"走者を進める",eff:"ランナーを確実に進める",risk:canBunt?"打者はほぼアウト":"進めるランナーがいない／2アウト",dis:!canBunt},
-      {id:"safety",name:"セーフティバント",short:"内野安打狙い",eff:"足とバントで内野安打狙い",risk:canSafety?"失敗するとアウト":"2アウトでは使えない",dis:!canSafety},
-      {id:"squeeze",name:"スクイズ",short:"3塁走者を返す",eff:"3塁ランナーをホームへ返す",risk:canSqueeze?"失敗で走者がアウト":"3塁ランナーがいない／2アウト",dis:!canSqueeze},
-      {id:"steal",name:"盗塁",short:canSteal?"成功 約"+stealEstimate()+"%":"不可",eff:"ランナーを次の塁へ"+(canSteal?"（成功率の目安 約"+stealEstimate()+"%）":""),
+      {id:"bunt",name:"送りバント",short:"走者を進める",disShort:"走者なし／2死",eff:"ランナーを確実に進める",risk:canBunt?"打者はほぼアウト":"進めるランナーがいない／2アウト",dis:!canBunt},
+      {id:"steal",name:"盗塁",short:canSteal?"成功 約"+stealEstimate()+"%":"不可",disShort:"走者なし",eff:"ランナーを次の塁へ"+(canSteal?"（成功率の目安 約"+stealEstimate()+"%）":""),
        risk:canSteal?"失敗でランナーがアウト＋打席も終了":"盗塁できるランナーがいない",dis:!canSteal},
-      {id:"hitrun",name:"ヒットエンドラン",short:"ゲッツー回避",eff:"ゲッツー回避と進塁",risk:canHitRun?"空振りで盗塁死のリスク":"ランナーがいない／2アウト",dis:!canHitRun},
-      {id:"pinch",name:"代打",short:"ベンチと交代",eff:"ベンチの打者と交代出場",risk:bench.length?"元の打者は戻れない":"ベンチに選手がいない",dis:!bench.length},
-      {id:"pinchrun",name:"代走",short:"足の速い選手へ",eff:"足の速い選手と交代",risk:(benchR.length&&lead>=0)?"元の走者は戻れない":"走者かベンチ選手がいない",dis:!(benchR.length&&lead>=0)}
+      {id:"first",name:"初球ねらい",short:"甘い球を長打",eff:"甘い初球を長打に",risk:"早打ちの凡打リスク",dis:false},
+      {id:"safety",name:"セーフティバント",short:"内野安打狙い",disShort:"2死では不可",eff:"足とバントで内野安打狙い",risk:canSafety?"失敗するとアウト":"2アウトでは使えない",dis:!canSafety},
+      {id:"squeeze",name:"スクイズ",short:"3塁走者を返す",disShort:"3塁走者なし／2死",eff:"3塁ランナーをホームへ返す",risk:canSqueeze?"失敗で走者がアウト":"3塁ランナーがいない／2アウト",dis:!canSqueeze},
+      {id:"hitrun",name:"ヒットエンドラン",short:"ゲッツー回避",disShort:"走者なし／2死",eff:"ゲッツー回避と進塁",risk:canHitRun?"空振りで盗塁死のリスク":"ランナーがいない／2アウト",dis:!canHitRun},
+      {id:"pinch",name:"代打",short:"ベンチと交代",disShort:"ベンチなし",eff:"ベンチの打者と交代出場",risk:bench.length?"元の打者は戻れない":"ベンチに選手がいない",dis:!bench.length},
+      {id:"pinchrun",name:"代走",short:"足の速い選手へ",disShort:"走者／ベンチなし",eff:"足の速い選手と交代",risk:(benchR.length&&lead>=0)?"元の走者は戻れない":"走者かベンチ選手がいない",dis:!(benchR.length&&lead>=0)}
   ];
-  var selOpt=null;
-  opts.forEach(function(o){ if(o.id===ui.atkTactic) selOpt=o; });
-  var grid=opts.map(function(o){
-      return '<button class="opt'+(ui.atkTactic===o.id?" sel":"")+'" data-fkey="atk-'+o.id+'" '+(o.dis?"disabled":"")+
-        ' aria-pressed="'+(ui.atkTactic===o.id)+'" title="'+esc(o.eff+"／注意："+o.risk)+'" onclick="selAtk(\''+o.id+'\')">'+
-        '<span class="o-top"><span class="o-name">'+o.name+'</span></span>'+
-        '<span class="o-desc">'+(o.dis?esc(o.risk):o.short)+'</span></button>';
-    }).join("");
-  var benchBox="";
+  var byId={}; opts.forEach(function(o){ byId[o.id]=o; });
+  var selOpt=byId[ui.atkTactic]||opts[0];
+  function btn(o){
+    return '<button class="opt'+(ui.atkTactic===o.id?" sel":"")+'" data-fkey="atk-'+o.id+'" '+(o.dis?"disabled":"")+
+      ' aria-pressed="'+(ui.atkTactic===o.id)+'" aria-label="'+esc(o.name+" "+(o.dis?(o.disShort||o.risk):o.short))+'" title="'+esc(o.eff+"／注意："+o.risk)+'" onclick="selAtk(\''+o.id+'\')">'+
+      '<span class="o-top"><span class="o-name">'+o.name+'</span></span>'+
+      '<span class="o-desc">'+esc(o.dis?(o.disShort||o.risk):o.short)+'</span></button>';
+  }
+  function group(label,ids,cls){
+    return '<div class="tactic-group"><div class="tactic-group-label">'+label+'</div>'+
+      '<div class="'+cls+'">'+ids.map(function(id){return btn(byId[id]);}).join("")+'</div></div>';
+  }
+  var slot="";
   if(ui.atkTactic==="pinch"&&bench.length){
     if(!ui.pinchId||!bench.some(function(p){return p.id===ui.pinchId;})) ui.pinchId=bench[0].id;
-    benchBox='<div class="bench-box"><div class="bench-title">代打を選ぶ</div><div class="bench-chips">'+
+    slot='<div class="candidate-title">代打を選ぶ（元の打者は戻れない）</div><div class="candidate-grid">'+
       bench.slice(0,6).map(function(p){
         return '<button class="bench-chip'+(ui.pinchId===p.id?" sel":"")+'" data-fkey="pinch-'+p.id+'" onclick="selPinch('+p.id+')">'+
-          esc(p.name)+' <small>'+p.grade+'年・'+p.pos+' ミート'+rankOf(p.ab.meet)+' パワー'+rankOf(p.ab.power)+
-          ' 弾道'+p.traj+'</small></button>';
-      }).join("")+'</div></div>';
-  }
-  if(ui.atkTactic==="pinchrun"&&benchR.length&&lead>=0){
+          esc(p.name)+'<small>'+p.grade+'年・'+p.pos+' ミ'+rankOf(p.ab.meet)+' パ'+rankOf(p.ab.power)+' 弾'+p.traj+'</small></button>';
+      }).join("")+'</div>';
+  }else if(ui.atkTactic==="pinchrun"&&benchR.length&&lead>=0){
     if(!ui.pinchRunnerId||!benchR.some(function(p){return p.id===ui.pinchRunnerId;})) ui.pinchRunnerId=benchR[0].id;
     var leadR=M.runners[lead];
-    benchBox='<div class="bench-box"><div class="bench-title">代走を選ぶ（'+(lead+1)+'塁・'+esc(leadR?leadR.name:"走者")+'と交代）</div><div class="bench-chips">'+
+    slot='<div class="candidate-title">代走を選ぶ（'+(lead+1)+'塁・'+esc(leadR?leadR.name:"走者")+'と交代）</div><div class="candidate-grid">'+
       benchR.slice(0,6).map(function(p){
         return '<button class="bench-chip'+(ui.pinchRunnerId===p.id?" sel":"")+'" data-fkey="pinchrun-'+p.id+'" onclick="selPinchRunner('+p.id+')">'+
-          esc(p.name)+' <small>'+p.grade+'年・'+p.pos+' 走力'+rankOf(p.ab.speed)+'</small></button>';
-      }).join("")+'</div></div>';
+          esc(p.name)+'<small>'+p.grade+'年・'+p.pos+' 走'+rankOf(p.ab.speed)+'</small></button>';
+      }).join("")+'</div>';
+  }else{
+    slot='<div class="detail-main">'+esc(selOpt.name)+'：'+esc(selOpt.eff)+'</div>'+
+      '<div class="detail-sub"><span class="o-risk">注意：'+esc(selOpt.risk)+'</span> ／ 💡 '+esc(atkHintText())+'</div>';
   }
-  return '<div class="tactic-box"><div class="tactic-head"><h3>チャンス！ 攻撃の作戦</h3>'+
-    (selOpt?'<span class="sel-detail">'+selOpt.name+'：'+esc(selOpt.eff)+' <span class="o-risk">注意：'+esc(selOpt.risk)+'</span></span>':"")+'</div>'+
-    atkHintHTML()+
-    '<div class="tactic-scroll"><div class="atk-grid">'+grid+'</div>'+benchBox+'</div>'+
+  return '<div class="tactic-box"><div class="tactic-head"><h3>チャンス！ 攻撃の作戦</h3></div>'+
+    group("よく使う作戦",["hit","strong","wait","bunt","steal"],"atk-main-grid")+
+    group("小技・交代",["first","safety","squeeze","hitrun","pinch","pinchrun"],"atk-sub-grid")+
+    '<div class="detail-slot'+((ui.atkTactic==="pinch"||ui.atkTactic==="pinchrun")?" candidate":"")+'">'+slot+'</div>'+
     '<div class="tactic-confirm"><button class="big-btn" data-fkey="confirm-tactic" onclick="confirmTactic()">この作戦で勝負！</button></div></div>';
 }
 
-function comboNoteHTML(){
+function comboNoteText(){
   var ob=curBatterOpp(), mp=curPitcherUs();
   var pitch=ui.defPitch, field=ui.defField, notes=[];
   if(pitch==="change"){
@@ -4823,8 +5226,8 @@ function comboNoteHTML(){
   if(field==="outfieldIn") notes.push("外野前進：頭を越されると長打");
   if(field==="dpShift") notes.push("ゲッツーシフト：抜けるとヒット");
   if(mp.strength==="緩急") notes.push("緩急持ち：前回と違う投げ方が効く");
-  if(!notes.length) notes.push("相手：弾道"+ob.traj+"・強み「"+(ob.strength||"？")+"」");
-  return '<div class="combo-note"><span class="mark">💡</span><span>'+esc(notes[0])+'</span></div>';
+  if(!notes.length) notes.push("弾道"+ob.traj+"・"+(ob.strength||"？"));
+  return notes[0];
 }
 
 function defTacticHTML(){
@@ -4835,14 +5238,14 @@ function defTacticHTML(){
      !reliefs.some(function(p){return p.id===ui.reliefId;})) ui.reliefId=reliefs[0].id;
   var pitchOpts=[
     {id:"straight",name:"直球多め",short:"三振↑",eff:"空振り・三振が増える"+(mp.strength==="ノビ"?"（ノビと相性◎）":""),
-     risk:mp.ab.velo<52?"球威不足で長打を打たれやすい":"球威が足りないと長打",dis:false},
+     risk:mp.ab.velo<52?"球威不足で長打":"球威不足で長打",dis:false},
     {id:"breaking",name:"変化球多め",short:"ゴロ↑",eff:"ゴロが増えゲッツーを取りやすい"+(mp.strength==="キレ"?"（キレと相性◎）":""),
      risk:mp.ab.control<50?"制球が低く四球・暴投が増え、疲労も早い":"四球が増え、疲労も早い",dis:false},
     {id:"inside",name:"内角攻め",short:"詰まらせる",eff:"詰まって凡打が増え、打球は引っ張り方向へ",
      risk:"引っ張られると長打・死球も"+(ob.strength==="引っ張り"?"（相手は引っ張り持ち）":""),dis:false},
     {id:"outside",name:"外角攻め",short:"見逃し↑",eff:"見逃し・空振りが増え、打球は流し方向へ",
      risk:"甘く入るとヒット"+(ob.strength==="流し"?"（相手は流し持ち）":""),dis:false},
-    {id:"change",name:"交代",short:reliefs.length?"救援へ":"不可",eff:reliefs.length?"疲れた投手を替える":"交代できる投手がいない",
+    {id:"change",name:"交代",short:reliefs.length?"救援へ":"不可",disShort:"救援なし",eff:reliefs.length?"疲れた投手を替える":"交代できる投手がいない",
      risk:"次の投手の能力次第",dis:!reliefs.length}
   ];
   var fieldOpts=[
@@ -4855,34 +5258,37 @@ function defTacticHTML(){
     {id:"dpShift",name:"ゲッツーシフト",short:"併殺狙い",eff:"ゲッツーを取りやすい"+(mp.strength==="グラウンドボーラー"?"（相性◎）":""),
      risk:(M.bases[0]&&M.outs<2)?"ゴロが抜けるとヒット":"1塁走者がいないと効果が薄い",dis:false}
   ];
-  function optBtns(list,sel,fn){
-    return '<div class="def-opts">'+list.map(function(o){
+  function optBtns(list,sel,fn,cls){
+    return '<div class="'+cls+'">'+list.map(function(o){
       return '<button class="opt'+(sel===o.id?" sel":"")+'" data-fkey="'+fn+'-'+o.id+'" '+(o.dis?"disabled":"")+
-        ' aria-pressed="'+(sel===o.id)+'" title="'+esc(o.eff+"／注意："+o.risk)+'" onclick="'+fn+'(\''+o.id+'\')">'+
+        ' aria-pressed="'+(sel===o.id)+'" aria-label="'+esc(o.name+" "+(o.dis?(o.disShort||o.risk):o.short))+'" title="'+esc(o.eff+"／注意："+o.risk)+'" onclick="'+fn+'(\''+o.id+'\')">'+
         '<span class="o-top"><span class="o-name">'+o.name+'</span></span>'+
-        '<span class="o-desc">'+(o.dis?esc(o.risk):o.short)+'</span></button>';
+        '<span class="o-desc">'+esc(o.dis?(o.disShort||o.risk):o.short)+'</span></button>';
     }).join("")+'</div>';
   }
   var selP=null,selF=null;
   pitchOpts.forEach(function(o){ if(o.id===ui.defPitch) selP=o; });
   fieldOpts.forEach(function(o){ if(o.id===ui.defField) selF=o; });
-  var reliefBox="";
+  var slot="";
   if(ui.defPitch==="change"&&reliefs.length){
-    reliefBox='<div class="bench-box"><div class="bench-title">交代先を選ぶ</div><div class="bench-chips">'+
-      reliefs.map(function(p){
+    slot='<div class="candidate-title">交代先を選ぶ（元の投手は戻れない）</div><div class="candidate-grid">'+
+      reliefs.slice(0,6).map(function(p){
         return '<button class="bench-chip'+(ui.reliefId===p.id?" sel":"")+'" data-fkey="relief-'+p.id+'" onclick="selRelief('+p.id+')">'+
-          esc(p.name)+' <small>'+p.grade+'年 球速'+rankOf(p.ab.velo)+' 制球'+rankOf(p.ab.control)+
-          ' '+p.strength+' 疲労'+fatigueShort(p.fatigue)+'</small></button>';
-      }).join("")+'</div></div>';
+          esc(p.name)+'<small>'+p.grade+'年 球'+rankOf(p.ab.velo)+' 制'+rankOf(p.ab.control)+
+          ' '+(p.strength==="グラウンドボーラー"?"ゴロ":p.strength==="コントロール"?"制球":p.strength)+'</small></button>';
+      }).join("")+'</div>';
+  }else{
+    slot='<div class="detail-main">'+(selP?esc(selP.name):"")+' ＋ '+(selF?esc(selF.name):"")+'：'+
+      esc(selP?selP.short:"")+(selF?"／"+esc(selF.short):"")+'</div>'+
+      '<div class="detail-sub">💡 '+esc(comboNoteText())+
+      (selP?' ／ <span class="o-risk">注意：'+esc(selP.risk)+'</span>':"")+'</div>';
   }
-  return '<div class="tactic-box"><div class="tactic-head"><h3>ピンチ！ 守りの作戦</h3>'+
-    '<span class="sel-detail">'+(selP?selP.name+'：'+esc(selP.eff)+' <span class="o-risk">注意：'+esc(selP.risk)+'</span>':"")+
-    (selF?' ／ '+selF.name+'：'+esc(selF.eff):"")+'</span></div>'+
-    '<div class="tactic-scroll"><div class="def-grid">'+
-    '<div class="def-col"><h4>① 投げ方（'+esc(mp.name)+'・'+M.pitcherPitches+'球）</h4>'+
-    optBtns(pitchOpts,ui.defPitch,"selDefPitch")+'</div>'+
-    '<div class="def-col"><h4>② 守備の構え</h4>'+optBtns(fieldOpts,ui.defField,"selDefField")+'</div>'+
-    '</div>'+reliefBox+comboNoteHTML()+'</div>'+
+  return '<div class="tactic-box"><div class="tactic-head"><h3>ピンチ！ 守りの作戦</h3></div>'+
+    '<div class="def-row"><div class="def-row-label"><b>① 投げ方</b><small>'+esc(mp.name)+'・'+M.pitcherPitches+'球</small></div>'+
+    optBtns(pitchOpts,ui.defPitch,"selDefPitch","def-pitch-grid")+'</div>'+
+    '<div class="def-row"><div class="def-row-label"><b>② 守備の構え</b><small>相手 弾道'+ob.traj+'・'+esc(ob.strength||"？")+'</small></div>'+
+    optBtns(fieldOpts,ui.defField,"selDefField","def-field-grid")+'</div>'+
+    '<div class="detail-slot'+(ui.defPitch==="change"?" candidate":"")+'">'+slot+'</div>'+
     '<div class="tactic-confirm"><button class="big-btn" data-fkey="confirm-tactic" onclick="confirmTactic()">この作戦で勝負！</button></div></div>';
 }
 function stageHTML(){
@@ -5008,15 +5414,19 @@ function toggleSound(){ ui.sound=!ui.sound; if(ui.sound) playTone(660); render()
 function speedControlsHTML(){
   var speeds=[["one","1打席"],["half","半回"],["fast","高速"],["auto","自動"]];
   var pols=[["aggressive","積極"],["balance","バランス"],["solid","堅実"]];
-  return '<div class="speed-row"><span class="lab">速度</span>'+
-    speeds.map(function(sp){
-      return '<button class="speed-btn" aria-pressed="'+(ui.matchSpeed===sp[0])+'" onclick="setMatchSpeed(\''+sp[0]+'\')">'+sp[1]+'</button>';
-    }).join("")+
-    '<span class="lab">方針</span>'+
+  function group(label,list,cur,fn){
+    return '<div class="speed-group"><span class="lab">'+label+'</span>'+
+      list.map(function(sp){
+        return '<button class="speed-btn" aria-pressed="'+(cur===sp[0])+'" onclick="'+fn+'(\''+sp[0]+'\')">'+sp[1]+'</button>';
+      }).join("")+'</div>';
+  }
+  return '<div class="speed-controls">'+
+    group("速度",speeds,ui.matchSpeed,"setMatchSpeed")+
+    '<div class="speed-group"><span class="lab">方針</span>'+
     pols.map(function(sp){
       return '<button class="speed-btn" aria-pressed="'+(ui.autoPolicy===sp[0])+'" onclick="setAutoPolicy(\''+sp[0]+'\')">'+sp[1]+'</button>';
     }).join("")+
-    '<button class="speed-btn" aria-pressed="'+!!ui.sound+'" onclick="toggleSound()">音 '+(ui.sound?"オン":"オフ")+'</button></div>';
+    '<button class="speed-btn" aria-pressed="'+!!ui.sound+'" onclick="toggleSound()">音 '+(ui.sound?"オン":"オフ")+'</button></div></div>';
 }
 function rivalTagHTML(name){
   var h=G.rivalHistory&&G.rivalHistory[name];
@@ -5062,7 +5472,7 @@ function matchHTML(){
     '<span class="tag">'+(M.usFirst?"先攻":"後攻")+'</span>'+
     (rivalTagHTML(M.opp.name))+'</div></div>'+
     scoreboardHTML()+'</div>'+
-    '<div class="match-grid"><div class="match-main">'+
+    '<div class="match-grid"><div class="match-main'+(M.pendingDecision?" decision":"")+'">'+
     '<section class="card situation-card">'+diamondHTML()+vsHTML()+'</section>'+stageHTML()+
     controls+'</div>'+
     '<div class="match-side"><section class="card lineup-card"><h3>自校オーダー</h3>'+
@@ -5087,6 +5497,69 @@ function closeModal(){
   $("#modal-root").innerHTML=""; document.body.style.overflow="";
   if(lastFocusEl&&lastFocusEl.focus&&document.contains(lastFocusEl)) lastFocusEl.focus({preventScroll:true});
   lastFocusEl=null;
+}
+
+
+function convertPredText(pl,pred){
+  if(!pl.talentKnown) return "守備 -"+pred.drop+"（完了後）";
+  var parts=["守備 "+Math.floor(pl.ab.field)+"→"+Math.floor(pred.field)+"（"+rankOf(pred.field)+"）"];
+  if(pred.velo!==undefined)parts.push("球速"+Math.floor(pred.velo)+" 制球"+Math.floor(pred.control));
+  if(pred.meet!==undefined)parts.push("ミート"+Math.floor(pred.meet)+" パワー"+Math.floor(pred.power));
+  return parts.join(" ");
+}
+function showConvertModal(id){
+  var pl=playerById(id); if(!pl||pl.convert)return;
+  ui.convertPlayerId=id;
+  if(!ui.convertTarget||ui.convertTarget===pl.pos)ui.convertTarget=null;
+  var opts=POS_LIST.filter(function(pos){return pos!==pl.pos;}).map(function(pos){
+    var pred=convertPrediction(pl,pos);
+    var sel=ui.convertTarget===pos;
+    return '<button class="opt convert-opt'+(sel?" sel":"")+'" data-fkey="convert-'+pos+'" aria-pressed="'+sel+'" '+
+      'onclick="selConvertTarget(\''+pos+'\')"><span class="o-name">'+POS_LABEL[pos]+'</span>'+
+      '<span class="o-desc">'+esc(convertPredText(pl,pred))+'</span></button>';
+  }).join("");
+  var selPred=ui.convertTarget?convertPrediction(pl,ui.convertTarget):null;
+  showModal('<h2>コンバート：'+esc(pl.name)+'</h2>'+
+    '<p>今は<b>'+POS_LABEL[pl.pos]+'</b>'+(pl.subPos?'（サブ：'+POS_LABEL[pl.subPos]+'）':"")+
+    '。転向先を選んでください。</p>'+
+    '<div class="convert-grid">'+opts+'</div>'+
+    '<div class="convert-note">'+(selPred
+      ? '<b>'+POS_LABEL[pl.pos]+' → '+POS_LABEL[selPred.to]+'</b>：'+esc(convertPredText(pl,selPred))+
+        '<br>4週間、この選手は守備練習のみ（全体・個別指定より優先。ケガで練習できない週は進まない）。'+
+        '完了まで本職は'+POS_LABEL[pl.pos]+'のままで、転向先に置くと守備-8。完了後は元位置がサブ適性（守備-4）として残る。'
+      : '転向先ごとに、完了後の守備能力の予測値が出ます。近い位置ほど下落は小さく、捕手・投手への転向は大きめです。')+
+    '</div>'+
+    '<div class="btn-row"><button class="big-btn" '+(selPred?"":"disabled")+' onclick="confirmConvert()">この転向先で開始する</button>'+
+    '<button class="sub-btn" onclick="closeModal()">やめる</button></div>');
+  if(selPred){
+    var selBtn=document.querySelector('[data-fkey="convert-'+selPred.to+'"]');
+    if(selBtn&&selBtn.focus)selBtn.focus({preventScroll:true});
+  }
+}
+function selConvertTarget(pos){
+  ui.convertTarget=pos;
+  showConvertModal(ui.convertPlayerId);
+}
+function confirmConvert(){
+  if(!actOnce("convert",400))return;
+  var pl=playerById(ui.convertPlayerId);
+  if(pl&&ui.convertTarget&&startConvert(pl.id,ui.convertTarget)){
+    ui.openPlayer=pl.id;
+    closeModal(); render();
+  }
+}
+function showCancelConvertModal(id){
+  var pl=playerById(id); if(!pl||!pl.convert)return;
+  showModal('<h2>コンバートを中止しますか？</h2>'+
+    '<p><b>'+esc(pl.name)+'</b>：'+POS_LABEL[pl.pos]+' → '+POS_LABEL[pl.convert.to]+
+    '（残り'+pl.convert.weeksLeft+'週）。中止すると進行は失われ、元のポジションのままです。</p>'+
+    '<div class="btn-row"><button class="danger-btn" onclick="doCancelConvert('+pl.id+')">中止する</button>'+
+    '<button class="sub-btn" onclick="closeModal()">続ける</button></div>');
+}
+function doCancelConvert(id){
+  if(!actOnce("convertCancel",400))return;
+  cancelConvert(id);
+  closeModal(); render();
 }
 
 function showCaptainModal(){
@@ -5119,6 +5592,7 @@ function showChainedModal(match){
 }
 function showTrainingResult(report, match){
   var items=[];
+  (report.conversions||[]).forEach(function(g){ items.push('<li><b>コンバート完了</b> '+esc(g)+'</li>'); });
   report.growth.slice(0,5).forEach(function(g){ items.push('<li><span class="up">成長</span> '+esc(g)+'</li>'); });
   report.revealed.forEach(function(p){
     var gem=(p.talent==="S"||p.talent==="A");
@@ -5338,12 +5812,40 @@ function sanitizeLoaded(data){
     pl=pl||{};
     var ab=pl.ab||{}, out={};
     Object.keys(ABIL_LABEL).forEach(function(k){ out[k]=clamp(num(ab[k],40),0,99); });
+    var pos=oneOf(pl.pos,POS,"左");
+    var isPitcher=(pos==="投");
+    var strength=oneOf(pl.strength,Object.keys(STRENGTHS_BAT).concat(Object.keys(STRENGTHS_PIT)),
+      isPitcher?"奪三振":"チャンス");
+    if(isPitcher&&!STRENGTHS_PIT[strength])strength="奪三振";
+    if(!isPitcher&&!STRENGTHS_BAT[strength])strength="チャンス";
+    var subPos=(pl.subPos&&pl.subPos!==pos)?oneOf(pl.subPos,POS,null):null;
+    var convert=null;
+    if(pl.convert&&typeof pl.convert==="object"){
+      var cv=pl.convert, to=oneOf(cv.to,POS,null);
+      var weeksLeft=clamp(Math.floor(num(cv.weeksLeft,0)),0,4);
+      if(to&&to!==pos&&weeksLeft>=1){
+        var pr=(cv.predicted&&typeof cv.predicted==="object")?cv.predicted:{};
+        var predicted={from:pos,to:to,drop:clamp(num(pr.drop,cv.drop),0,20),
+          field:clamp(num(pr.field,out.field),10,99)};
+        ["velo","control","meet","power"].forEach(function(k){
+          if(pr[k]!==undefined)predicted[k]=clamp(num(pr[k],out[k]),10,99);
+        });
+        convert={from:pos,to:to,weeksLeft:weeksLeft,
+          drop:clamp(num(cv.drop,predicted.drop),0,20),
+          startField:clamp(num(cv.startField,out.field),0,99),predicted:predicted};
+      }
+    }
+    function cleanPeak(pk,keys){
+      if(!pk||typeof pk!=="object")return null;
+      var o={}; keys.forEach(function(k){o[k]=clamp(num(pk[k],10),10,99);}); return o;
+    }
     return { id:num(pl.id,0), name:str(pl.name,"選手"), grade:clamp(Math.floor(num(pl.grade,1)),1,3),
-      pos:oneOf(pl.pos,POS,"左"), isPitcher:!!pl.isPitcher,
+      pos:pos, isPitcher:isPitcher, subPos:subPos, convert:convert,
+      pitPeak:cleanPeak(pl.pitPeak,["velo","control"]), batPeak:cleanPeak(pl.batPeak,["meet","power"]),
       talent:oneOf(pl.talent,["C","B","A","S"],"B"), talentKnown:!!pl.talentKnown,
       weeksTrained:clamp(num(pl.weeksTrained,0),0,999),
       personality:oneOf(pl.personality,PERS_NAMES,"熱血"),
-      strength:oneOf(pl.strength,Object.keys(STRENGTHS_BAT).concat(Object.keys(STRENGTHS_PIT)),pl.isPitcher?"奪三振":"チャンス"),
+      strength:strength,
       traj:clamp(Math.floor(num(pl.traj,3)),1,4),
       motivation:clamp(num(pl.motivation,50),0,100), fatigue:clamp(num(pl.fatigue,0),0,100),
       injury:clamp(Math.floor(num(pl.injury,0)),0,20), scouted:!!pl.scouted, ab:out,
@@ -5631,11 +6133,18 @@ function selTrain(group,id){ if(group==="pit")ui.selPit=id; else ui.selBat=id; r
 function setFilter(f){ ui.filter=f; render(); }
 function setSort(s){ ui.sort=s; render(); }
 function togglePlayer(id){ ui.openPlayer=ui.openPlayer===id?null:id; render(); }
-function selAtk(id){ ui.atkTactic=id; render(); }
+function scrollCandidateIntoView(){
+  if(window.innerWidth>760)return;
+  var el=document.querySelector(".detail-slot.candidate");
+  if(el&&el.scrollIntoView)el.scrollIntoView({block:"end"});
+}
+function selAtk(id){ ui.atkTactic=id; render();
+  if(id==="pinch"||id==="pinchrun")scrollCandidateIntoView(); }
 function selPinch(id){ ui.pinchId=id; render(); }
 function selPinchRunner(id){ ui.pinchRunnerId=id; render(); }
 function selRelief(id){ ui.reliefId=id; render(); }
-function selDefPitch(id){ ui.defPitch=id; render(); }
+function selDefPitch(id){ ui.defPitch=id; render();
+  if(id==="change")scrollCandidateIntoView(); }
 function selDefField(id){ ui.defField=id; render(); }
 function simHalf(){
   simulateUntilDecisionOrHalf(); playTone(520); render();
@@ -5704,7 +6213,7 @@ function render(){
     else if(view==="help") body=helpHTML();
     else if(view==="match") body=matchHTML();
     else body=homeHTML();
-    app.innerHTML=headerHTML()+'<div class="wrap"><div class="subbar">'+tabsHTML()+bannerHTML()+'</div>'+
+    app.innerHTML=headerHTML()+'<div class="wrap'+(M&&M.pendingDecision?" match-decision":"")+'"><div class="subbar">'+tabsHTML()+bannerHTML()+'</div>'+
       '<div class="view view-'+view+'">'+body+'</div></div>';
   }
   scrollers=document.querySelectorAll("[data-scroll]");

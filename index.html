@@ -1488,6 +1488,58 @@ table.p-table td{overflow:hidden}
   .detail-slot{height:64px}
   .detail-slot.candidate{height:124px}
 }
+
+/* ===== 連覇モード ===== */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.mode-card{background:var(--card);color:var(--ink);border:2.5px solid var(--line);border-radius:13px;
+  padding:10px 12px;text-align:left;box-shadow:var(--shadow);min-height:0}
+.mode-card.sel{border-color:#d99a00;background:var(--yellow-bg);box-shadow:0 0 0 2px #d99a00 inset}
+.mode-card .m-name{font-size:16.5px;font-weight:900;display:block}
+.mode-card .m-desc{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.45;display:block;margin-top:3px}
+.mode-card .m-rec{font-size:12px;font-weight:900;color:#9a6b00;display:block;margin-top:4px}
+@media (prefers-color-scheme:dark){.mode-card .m-rec{color:#f2c94c}}
+.dynasty-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.dynasty-strip .mini-chip{font-size:12.5px;padding:3px 9px}
+.mini-chip.gold{background:var(--yellow-bg);color:#7a5600;border:1px solid #e3b800}
+@media (prefers-color-scheme:dark){.mini-chip.gold{color:#f2c94c}}
+.summer-result{text-align:center}
+.summer-result h2{font-size:26px}
+.summer-result .chip-row{justify-content:center;margin:10px 0}
+@media(max-width:760px){
+  .mode-card{padding:6px 8px}
+  .mode-card .m-name{font-size:14px}
+  .mode-card .m-desc{font-size:10.5px;line-height:1.3}
+  .mode-grid{gap:7px;margin-top:6px}
+  .summer-result h2{font-size:22px}
+  /* 開始画面：モード追加分を圧縮して主要項目を見せる */
+  .start-wrap{padding-top:8px}
+  .start-left{gap:8px}
+  .start-grid{gap:10px}
+  .hero{padding:10px 14px}
+  .hero .goal{font-size:12.5px;padding:2px 11px}
+  .hero h1{font-size:20px;margin:5px 0 0}
+  .hero p{display:none}
+  .region-sec-title{font-size:15px}
+  .region-grid{gap:7px}
+  .region-card{padding:6px 8px}
+  .region-card .r-name{font-size:13.5px}
+  .region-card .r-short{font-size:11px;line-height:1.3;margin-top:2px}
+  .region-card .r-funds{font-size:11px}
+  .start-form .sec-sub{display:none}
+  .start-form .sec-title{display:none}
+  .region-card .r-diff{font-size:10.5px;padding:1px 6px}
+  .start-form label.lab-big{margin:8px 0 4px}
+  .start-form{padding:13px 14px}
+  .start-form label.lab-big{margin:10px 0 5px;font-size:15px}
+  .text-in{min-height:44px;font-size:16px}
+  .swatches{gap:8px}
+  .swatch{width:40px;height:40px}
+  .swatch span{display:none}
+  .region-card .r-short{display:inline}
+  .region-card .r-funds{display:inline;margin-left:5px}
+  .start-actions .big-btn{padding:12px 14px;font-size:19px}
+  .start-actions .big-btn small{display:inline-block;margin:0 0 0 8px}
+}
 </style>
 </head>
 <body>
@@ -1697,7 +1749,8 @@ var GOAL_STAGES = [
   {id:"reg4", label:"地方大会ベスト4", need:"地方大会で3勝"},
   {id:"koshien", label:"甲子園出場", need:"地方大会で優勝"},
   {id:"kosh8", label:"甲子園ベスト8", need:"甲子園で2勝"},
-  {id:"kosh4", label:"甲子園ベスト4", need:"甲子園で3勝"}
+  {id:"kosh4", label:"甲子園ベスト4", need:"甲子園で3勝"},
+  {id:"champ", label:"甲子園優勝", need:"夏の甲子園で優勝"}
 ];
 
 /* ---------- 状態 ---------- */
@@ -1708,9 +1761,10 @@ var ui = { schoolInput:"青空高校", uniIdx:0, filter:"all", sort:"grade", ope
            selPit:"pitch", selBat:"bat", regionIdx:1, atkTactic:"hit", defPitch:"straight", defField:"normal",
            pinchId:null, pinchRunnerId:null, reliefId:null,
            density:"normal", matchSpeed:"half", autoPolicy:"balance", sound:false,
-           indivOpen:{}, lineupInfo:null, convertPlayerId:null, convertTarget:null };
+           indivOpen:{}, lineupInfo:null, convertPlayerId:null, convertTarget:null, mode:"normal" };
 var pidSeq = 1;
 var clearRecords = {}; /* 地方ごとの最短優勝年数（セーブコードにも含まれる） */
+var dynastyRecords = {}; /* 地方ごとの最高連覇数（セーブコードにも含まれる） */
 var lastLogLen = 0;
 
 function emptyStats(){
@@ -1770,7 +1824,7 @@ function freshTourney(senbatsuQualified){
     senbatsu:0, senbatsuDone:false, senbatsuChampion:false,
     senbatsuQualifiedNext:false, watched:false };
 }
-function newGame(school, uniHex, uniName, regionId){
+function newGame(school, uniHex, uniName, regionId, mode){
   var region=regionById(regionId);
   pidSeq = 1;
   G = {
@@ -1789,13 +1843,18 @@ function newGame(school, uniHex, uniName, regionId){
     warnings:0, warningLog:[], goal:null, weather:null, campPlanned:false,
     specialKind:null, fundsWarnAt:-999, rosterWarnAt:-999, quitLog:[],
     gameOverReason:"", clearRecords:JSON.parse(JSON.stringify(clearRecords||{})),
+    mode:(mode==="dynasty"?"dynasty":"normal"),
+    dynasty:{streak:0,best:0,titles:0,titleYears:[],alert:0,lastSummer:null,summerResultPending:false},
+    dynastyRecords:JSON.parse(JSON.stringify(dynastyRecords||{})),
     lastFacilityMessage:"", lineupOrder:null, benchIds:null,
     graduates:[], rivalHistory:{}, lastPitcherId:null, lastPitcherPitches:0, lastMatchAbsWeek:-99
   };
   seedRelations();
   generateScoutSeason(true); /* 1年目は入学直後の追加勧誘としてすぐ選べる */
   startWeekEvents(true);
-  addNews("新チーム始動",region.name+"（難易度："+region.diff+"）の弱小校として、甲子園優勝への挑戦が始まった。"+region.desc+
+  addNews("新チーム始動",region.name+"（難易度："+region.diff+"）の弱小校として、"+
+    (G.mode==="dynasty"? "何連覇できるかへの挑戦が始まった。優勝しても終わらず、連覇が続くほど他校の警戒度が上がって相手が強くなる。"
+                      : "甲子園優勝への挑戦が始まった。")+region.desc+
     "まずは主将を指名し、「スカウト」で有力な新入生を勧誘できるか確認しよう。1年目は成績目標なしの猶予期間。警告が3回たまると解任される。");
   M=null; view="home";
 }
@@ -2246,8 +2305,9 @@ function absWeek(){ return G.year*48+G.week; }
 function monthlyFinance(){
   var fee=Math.round((24+Math.floor(G.reputation/5))*regionOf().income);
   var donation=Math.round((Math.floor(G.reputation/6)+G.winsThisMonth*2)*regionOf().donation);
-  var expense=Math.round(G.players.length*0.85);
-  return {fee:fee,donation:donation,expense:expense,net:fee+donation-expense};
+  var upkeep=isDynasty()? dynastyAlert()*12+ensureDynasty().titles*4 : 0; /* 連覇モード：全国の視察・遠征対応などの維持費 */
+  var expense=Math.round(G.players.length*0.85)+upkeep;
+  return {fee:fee,donation:donation,expense:expense,upkeep:upkeep,net:fee+donation-expense};
 }
 function rollWeather(){
   var region=regionOf(), w=G.week;
@@ -2436,9 +2496,15 @@ function goalLabel(stage){
 function setGoalIfNeeded(){
   if(!G||G.year<2||G.goal||G.cleared||G.gameOver) return;
   var idx=G.reputation>=80?4:G.reputation>=68?3:G.reputation>=55?2:G.reputation>=40?1:0;
+  if(isDynasty()){
+    var streak=ensureDynasty().streak||0;
+    if(streak>=2) idx=5;                 /* 2連覇以上：優勝そのものが目標 */
+    else if(streak>=1) idx=Math.max(idx,4); /* 連覇中：最低でも甲子園ベスト4 */
+  }
   var stage=GOAL_STAGES[idx];
   G.goal={stageId:stage.id, setYear:G.year, deadlineYear:G.year+1};
-  addNews("学校からの成績目標","「"+(G.year+1)+"年目の夏までに"+goalLabel(stage)+"（"+stage.need+"）」という目標が出た。達成すると警告が1つ消え、未達だと警告が1つ増える。");
+  addNews("学校からの成績目標","「"+(G.year+1)+"年目の夏までに"+goalLabel(stage)+"（"+stage.need+"）」という目標が出た。達成すると警告が1つ消え、未達だと警告が1つ増える。"+
+    (stage.id==="champ"?"連覇中の王者には、優勝そのものが求められる。":""));
 }
 function goalStage(){
   if(!G.goal) return null;
@@ -2454,6 +2520,7 @@ function goalAchievedNow(){
     case "koshien": return !!t.qualified;
     case "kosh8": return t.koshien>=2;
     case "kosh4": return t.koshien>=3;
+    case "champ": return !!t.champion;
   }
   return false;
 }
@@ -2462,8 +2529,81 @@ function goalProgressText(){
   var t=G.tourney, stage=goalStage(), prog="";
   if(G.goal.stageId==="reg8"||G.goal.stageId==="reg4") prog="今年の地方大会 "+t.regional+"勝";
   else if(G.goal.stageId==="koshien") prog=t.qualified? "甲子園出場決定" : "今年の地方大会 "+t.regional+"勝";
+  else if(G.goal.stageId==="champ") prog=t.champion? "優勝決定" : "今年の甲子園 "+t.koshien+"勝";
   else prog="今年の甲子園 "+t.koshien+"勝";
   return "目標："+G.goal.deadlineYear+"年目の夏までに"+goalLabel(stage)+"（"+stage.need+"）／進捗："+prog;
+}
+
+/* ---------- 連覇モード ---------- */
+function isDynasty(){ return !!(G&&G.mode==="dynasty"); }
+function ensureDynasty(){
+  if(!G.dynasty||typeof G.dynasty!=="object")
+    G.dynasty={streak:0,best:0,titles:0,titleYears:[],alert:0,lastSummer:null,summerResultPending:false};
+  if(!Array.isArray(G.dynasty.titleYears)) G.dynasty.titleYears=[];
+  return G.dynasty;
+}
+function dynastyAlert(){ return isDynasty()? (ensureDynasty().alert||0) : 0; }
+/* 警戒度：優勝するたびに上がり、優勝できなかった夏に1下がる。
+   相手の強さに上乗せされ、地方大会・甲子園の上位ラウンドほど効く。 */
+function alertBonus(match){
+  var a=dynastyAlert();
+  if(!a) return 0;
+  if(match.type==="regional"){
+    var last=regionOf().regionalRounds.length-1;
+    return a*(2.2+3.4*(last? (match.round||0)/last : 1));
+  }
+  if(match.type==="koshien") return a*(2.8+3.9*((match.round||0)/4));
+  if(match.type==="senbatsu") return a*(1.7+1.7*((match.round||0)/4));
+  if(match.type==="autumn") return a*(1.3+1.3*((match.round||0)/4));
+  return a*0.8;
+}
+function recordDynastyTitle(us,them,oppName,walkoff,lineup){
+  var d=ensureDynasty();
+  d.streak=(d.streak||0)+1;
+  d.best=Math.max(d.best||0,d.streak);
+  d.titles=(d.titles||0)+1;
+  if(d.titleYears.indexOf(G.year)<0) d.titleYears.push(G.year);
+  d.alert=Math.min(6,(d.alert||0)+1);
+  G.dynastyRecords=G.dynastyRecords||{};
+  if(d.best>(G.dynastyRecords[G.regionId]||0)) G.dynastyRecords[G.regionId]=d.best;
+  if(d.best>(dynastyRecords[G.regionId]||0)) dynastyRecords[G.regionId]=d.best;
+  G.clearRecords=G.clearRecords||{};
+  var prevRecord=G.clearRecords[G.regionId];
+  G.newRecord=!prevRecord||G.year<prevRecord;
+  if(G.newRecord) G.clearRecords[G.regionId]=G.year;
+  clearRecords=JSON.parse(JSON.stringify(G.clearRecords));
+  G.clearInfo={year:G.year, finalScore:us+" - "+them, opp:oppName,
+    lineup:(lineup||[]).slice(), walkoff:!!walkoff,
+    captainName:captainPlayer()?captainPlayer().name:"", explosions:G.explosions,
+    reputation:G.reputation, honors:{autumnBest4:G.honors.autumnBest4,
+      autumnChampion:G.honors.autumnChampion,
+      senbatsuAppearances:G.honors.senbatsuAppearances,
+      senbatsuChampion:G.honors.senbatsuChampion}};
+  d.lastSummer={year:G.year,champion:true,streakBefore:d.streak-1,streakAfter:d.streak,
+    stage:"甲子園 決勝",score:us+" - "+them,opp:oppName,walkoff:!!walkoff};
+  d.summerResultPending=true;
+  return d.streak;
+}
+function recordDynastySummerEnd(stage,us,them,oppName){
+  var d=ensureDynasty();
+  var before=d.streak||0;
+  d.streak=0;
+  d.alert=Math.max(0,(d.alert||0)-1);
+  d.lastSummer={year:G.year,champion:false,streakBefore:before,streakAfter:0,
+    stage:stage,score:us+" - "+them,opp:oppName,walkoff:false};
+  d.summerResultPending=true;
+  return before;
+}
+function dynastyChipsHTML(){
+  if(!isDynasty()) return "";
+  var d=ensureDynasty();
+  var main=d.streak>=1? "🏆 "+d.streak+"連覇中" : (d.titles? "🏆 連覇に再挑戦" : "🏆 初優勝を目指す");
+  return '<div class="dynasty-strip">'+
+    '<span class="mini-chip gold">'+main+'</span>'+
+    '<span class="mini-chip">最高 '+(d.best||0)+'連覇</span>'+
+    '<span class="mini-chip">通算優勝 '+(d.titles||0)+'回</span>'+
+    (d.alert? '<span class="mini-chip warn" title="優勝で上がり、相手（特に地方大会・甲子園の上位校）が強くなる。優勝できない夏に1下がる">警戒度 '+d.alert+'</span>' : "")+
+    '</div>';
 }
 
 /* ---------- 春のスカウト ---------- */
@@ -2737,11 +2877,12 @@ function nextMatchInfo(){
 function opponentStrength(match){
   if(match.strength!==undefined) return match.strength;
   var yearBonus=Math.min(10,(G.year-1)*2);
-  if(match.type==="practice") return clamp(rf(38,56)+(G.year-1)*2,30,82);
-  if(match.type==="senbatsu") return [54,58,62,66,70][match.round]+rf(-2,2)+Math.min(7,G.year-1);
-  if(match.type==="regional") return regionOf().regionalBase[match.round]+rf(-3,3)+yearBonus+(G.tourney.watched?4:0);
-  if(match.type==="autumn") return [40,45,50,55,60][match.round]+rf(-3,3)+yearBonus+regionOf().autumnOff;
-  return [52,56,60,64,68][match.round]+rf(-2,2)+Math.min(7,G.year-1);
+  var alert=alertBonus(match); /* 連覇モードの警戒度（通常モードでは0） */
+  if(match.type==="practice") return clamp(rf(38,56)+(G.year-1)*2+alert,30,88);
+  if(match.type==="senbatsu") return [54,58,62,66,70][match.round]+rf(-2,2)+Math.min(7,G.year-1)+alert;
+  if(match.type==="regional") return regionOf().regionalBase[match.round]+rf(-3,3)+yearBonus+(G.tourney.watched?4:0)+alert;
+  if(match.type==="autumn") return [40,45,50,55,60][match.round]+rf(-3,3)+yearBonus+regionOf().autumnOff+alert;
+  return [52,56,60,64,68][match.round]+rf(-2,2)+Math.min(7,G.year-1)+alert;
 }
 function strengthLabel(s){
   if(s<45)return"弱い"; if(s<55)return"普通"; if(s<65)return"強い"; if(s<75)return"強豪"; return"全国トップ級";
@@ -4182,7 +4323,13 @@ function applyMatchResult(){
   }else if(M.info.type==="koshien"){
     if(M.result==="win"){
       t.koshien++;
-      if(t.koshien>=5){
+      if(t.koshien>=5&&isDynasty()){
+        t.champion=true; t.summerDone=true;
+        var streakNow=recordDynastyTitle(us,them,oppName,M.walkoff,M.lineup);
+        msg=streakNow>=2? "甲子園優勝！！ "+streakNow+"連覇達成！！"
+          : ensureDynasty().titles<=1? "甲子園優勝！！ 初優勝！ 連覇への挑戦が始まる。"
+          : "甲子園優勝！！ 再び王座に返り咲いた。連覇への挑戦が始まる。";
+      }else if(t.koshien>=5){
         t.champion=true; t.summerDone=true; G.cleared=true;
         G.clearRecords=G.clearRecords||{};
         var prevRecord=G.clearRecords[G.regionId];
@@ -4223,7 +4370,8 @@ function applyMatchResult(){
       if(t.senbatsu>=5){
         t.senbatsuChampion=true; t.senbatsuDone=true; G.honors.senbatsuChampion++;
         G.scoutBonus=true; t.watched=true;
-        msg="センバツ優勝！！ 寄付金と評判が大きく上がり、春のスカウトにも追い風。ただし夏は他校に研究・警戒される（相手が少し強くなる）。※ゲームクリアは夏の甲子園優勝のみ。";
+        msg="センバツ優勝！！ 寄付金と評判が大きく上がり、春のスカウトにも追い風。ただし夏は他校に研究・警戒される（相手が少し強くなる）。"+
+          (isDynasty()? "※連覇に数えるのは夏の甲子園優勝のみ。" : "※ゲームクリアは夏の甲子園優勝のみ。");
       }else msg="センバツ"+SENBATSU_ROUNDS[M.info.round]+"を突破！ 次は"+SENBATSU_ROUNDS[t.senbatsu]+"。";
     }else{
       t.senbatsuAlive=false; t.senbatsuDone=true;
@@ -4247,6 +4395,10 @@ function applyMatchResult(){
     removeWarning("大会での好成績");
   }
   var summerEndedNow=(M.info.type==="regional"||M.info.type==="koshien")&&t.summerDone;
+  if(isDynasty()&&summerEndedNow&&!t.champion){
+    var streakBefore=recordDynastySummerEnd(label,us,them,oppName);
+    if(streakBefore>=1) msg+=" 連覇は"+streakBefore+"連覇でストップ。";
+  }
   if(G.goal&&summerEndedNow&&G.year>=G.goal.deadlineYear&&!G.cleared){
     var missedStage=goalStage();
     G.goal=null;
@@ -4280,7 +4432,8 @@ function applyMatchResult(){
   if(summerEnded) retireThirdYears();
   if(G.gameOver){ view="home"; render(); showGameOver(); return; }
   finishWeek();
-  if(G.captainPending) showCaptainModal();
+  if(isDynasty()&&ensureDynasty().summerResultPending) showSummerResult();
+  else if(G.captainPending) showCaptainModal();
 }
 /* ---------- 表示ヘルパー ---------- */
 function rankBadge(v){ var r=rankOf(v); return '<span class="rank r'+r+'">'+r+'</span>'; }
@@ -4341,6 +4494,8 @@ function headerHTML(){
     '<div class="school"><span class="uni-badge" style="background:'+G.uniHex+'">'+esc(G.school.charAt(0))+'</span>'+
     '<span class="school-name">'+esc(G.school)+'</span></div>'+
     '<span class="stat-chip" title="'+esc(regionOf().name)+'"><b>'+weekLabel(G.year,G.week)+'</b></span>'+
+    (isDynasty()&&ensureDynasty().streak>=1
+      ? '<span class="stat-chip hide-sm" title="連覇モード：最高'+ensureDynasty().best+'連覇・通算優勝'+ensureDynasty().titles+'回・警戒度'+ensureDynasty().alert+'">🏆<b>'+ensureDynasty().streak+'連覇中</b></span>' : "")+
     '<span class="'+fundsCls+' hide-sm" title="資金">💰<b>'+G.funds+'万</b></span>'+
     '<span class="stat-chip hide-sm" title="評判：'+repRank(G.reputation)+'">⭐<b>'+G.reputation+'</b></span>'+
     '<span class="'+warnCls+'" title="警告が3回で解任">⚠<b>'+warningDots()+'</b></span>'+
@@ -4389,9 +4544,11 @@ function startHTML(){
   }).join("");
   var regionCards=REGIONS.map(function(r,i){
     var rec=clearRecords[r.id];
+    var drec=dynastyRecords[r.id];
     return '<button class="region-card'+(ui.regionIdx===i?" sel":"")+'" data-fkey="region-'+i+'" aria-pressed="'+(ui.regionIdx===i)+'" onclick="selRegion('+i+')">'+
       '<span class="r-top"><span class="r-name">'+r.name+'</span><span class="r-diff '+r.diffCls+'">'+r.diff+'</span>'+
-      (rec?'<span class="r-diff easy">最短 '+rec+'年目</span>':"")+'</span>'+
+      (rec?'<span class="r-diff easy">最短 '+rec+'年目</span>':"")+
+      (drec?'<span class="r-diff easy">最高 '+drec+'連覇</span>':"")+'</span>'+
       '<span class="r-short">'+r.short+'</span>'+
       '<span class="r-funds">初期資金 '+r.startFunds+'万円</span></button>';
   }).join("");
@@ -4399,33 +4556,52 @@ function startHTML(){
   var recText=REGIONS.filter(function(r){return clearRecords[r.id];}).map(function(r){
     return r.name+" "+clearRecords[r.id]+"年目";
   }).join(" ／ ");
+  var dynText=REGIONS.filter(function(r){return dynastyRecords[r.id];}).map(function(r){
+    return r.name+" "+dynastyRecords[r.id]+"連覇";
+  }).join(" ／ ");
+  var modeCards=
+    '<button class="mode-card'+(ui.mode==="normal"?" sel":"")+'" data-fkey="mode-normal" aria-pressed="'+(ui.mode==="normal")+'" onclick="selMode(\'normal\')">'+
+      '<span class="m-name">通常モード</span>'+
+      '<span class="m-desc">優勝でクリア。最短優勝を目指す</span></button>'+
+    '<button class="mode-card'+(ui.mode==="dynasty"?" sel":"")+'" data-fkey="mode-dynasty" aria-pressed="'+(ui.mode==="dynasty")+'" onclick="selMode(\'dynasty\')">'+
+      '<span class="m-name">🏆 連覇モード</span>'+
+      '<span class="m-desc">優勝しても続く。何連覇できるか</span>'+
+      (dynText? '<span class="m-rec">最高連覇記録：'+esc(dynText)+'</span>' : "")+'</button>';
   var resumeBox="";
   if(resumeInfo){
     resumeBox='<div class="resume-box"><b>続きから再開できます</b> '+
       esc(resumeInfo.school)+'（'+esc(regionById(resumeInfo.regionId).name)+'）'+
       esc(weekLabel(resumeInfo.year,resumeInfo.week))+
+      (resumeInfo.mode==="dynasty"? "／連覇モード"+(resumeInfo.streak>=1? "・"+resumeInfo.streak+"連覇中":"") : "")+
       (resumeInfo.cleared?"／優勝済み":resumeInfo.gameOver?"／解任済み":"")+
       '<div class="mini-row"><button class="mini-btn green" onclick="resumeAutosave()">続きから再開</button>'+
       '<button class="mini-btn plain" onclick="discardAutosave()">消して最初から</button></div></div>';
   }
   return '<div class="wrap start-wrap">'+resumeBox+'<div class="start-grid">'+
     '<div class="start-left">'+
-      '<div class="hero"><span class="goal">目標：夏の甲子園で優勝</span>'+
+      '<div class="hero"><span class="goal">'+(ui.mode==="dynasty"? "目標：何連覇できるか" : "目標：夏の甲子園で優勝")+'</span>'+
       '<h1>弱小野球部を、甲子園優勝へ</h1>'+
-      '<p>毎週の練習で育て、試合で采配する。警告3回で解任（1年目は猶予期間）。</p></div>'+
-      '<div><div class="region-sec-title">① 地方を選ぶ</div>'+
+      '<p>毎週の練習で育て、試合で采配する。警告3回で解任（1年目は猶予期間）。'+
+      (ui.mode==="dynasty"? "連覇が続くほど他校の警戒度が上がり、相手が強くなる。" : "")+'</p></div>'+
+      '<div><div class="region-sec-title">① モードを選ぶ</div>'+
+      '<div class="mode-grid">'+modeCards+'</div></div>'+
+      '<div><div class="region-sec-title">② 地方を選ぶ</div>'+
       '<div class="region-grid" style="margin-top:8px">'+regionCards+'</div></div>'+
     '</div>'+
     '<div class="card start-form">'+
       '<h2 class="sec-title">監督生活をはじめる</h2>'+
       '<p class="sec-sub"><b>'+sel.name+'</b>（'+sel.diff+'）'+sel.desc+'</p>'+
-      '<label class="lab-big" for="school-input">② 学校名</label>'+
+      '<label class="lab-big" for="school-input">③ 学校名</label>'+
       '<input id="school-input" class="text-in" maxlength="12" value="'+esc(ui.schoolInput)+'" oninput="ui.schoolInput=this.value">'+
-      '<label class="lab-big">③ ユニフォームの色</label>'+
+      '<label class="lab-big">④ ユニフォームの色</label>'+
       '<div class="swatches">'+sw+'</div>'+
-      (recText? '<div class="records-line"><b>最短優勝記録</b> '+esc(recText)+'</div>' : "")+
+      ((recText||dynText)? '<div class="records-line">'+
+        (recText? '<b>最短優勝記録</b> '+esc(recText) : "")+
+        (recText&&dynText? '<br>' : "")+
+        (dynText? '<b>最高連覇記録</b> '+esc(dynText) : "")+'</div>' : "")+
       '<div class="spacer"></div>'+
-      '<div class="start-actions"><button class="big-btn" onclick="startGameUI()">この地方・学校でスタート<small>1年目・4月から</small></button>'+
+      '<div class="start-actions"><button class="big-btn" onclick="startGameUI()">'+
+      (ui.mode==="dynasty"? "連覇モードでスタート" : "この地方・学校でスタート")+'<small>1年目・4月から</small></button>'+
       '<div class="btn-row"><button class="sub-btn" onclick="showLoadModal()">セーブコードを読み込む</button></div></div>'+
     '</div>'+
     '</div>'+
@@ -4497,6 +4673,7 @@ function sidebarHTML(){
     '<span class="mini-chip'+(G.warnings?" warn":"")+'" title="警告3回で解任">⚠ '+warningDots()+' '+G.warnings+'/3</span>'+
     '<span class="mini-chip" title="'+esc(goalProgressText())+'">'+esc(goalShort())+'</span>'+
     '</div>'+
+    dynastyChipsHTML()+
     captainSidebarHTML()+
     '</section>';
   html+='<section class="card special-card"><h2 class="sec-title">特別行動 <small style="color:var(--muted);font-size:12.5px">週に1つ</small></h2>'+
@@ -4989,7 +5166,7 @@ function tourneyHTML(){
     '</section>'+
     '<section class="card bracket-card">'+
       bracketHTML("夏の甲子園",KOSHIEN_ROUNDS,t.koshien,t.qualified&&!t.summerDone,
-        t.champion? "優勝！！" : t.qualified? "5勝でクリア" : "地方大会優勝で出場",
+        t.champion? "優勝！！" : t.qualified? (isDynasty()? "5勝で優勝" : "5勝でクリア") : "地方大会優勝で出場",
         t.qualified||t.koshien>0||t.champion)+
     '</section>'+
     '<section class="card bracket-card">'+
@@ -5007,7 +5184,13 @@ function tourneyHTML(){
     '<tr><td>長期休み</td><td><b>合宿</b></td></tr>'+
     '<tr><td>成績目標</td><td>'+esc(goalProgressText())+'</td></tr>'+
     '</table></details></section></div>'+
-    '<section class="card history-card"><h3>試合の記録</h3><div class="scroll-area" data-scroll="history">'+history+
+    '<section class="card history-card"><h3>試合の記録</h3>'+
+    (isDynasty()? dynastyChipsHTML()+
+      '<p class="sec-sub" style="margin:6px 0 0">優勝した年：'+
+      (ensureDynasty().titleYears.length? ensureDynasty().titleYears.map(function(y){return y+"年目";}).join("、") : "まだなし")+
+      ' ／ 監督 '+G.year+'年目'+
+      (dynastyRecords[G.regionId]? ' ／ '+esc(regionOf().name)+'の最高連覇記録 '+dynastyRecords[G.regionId]+'連覇' : "")+'</p>' : "")+
+    '<div class="scroll-area" data-scroll="history">'+history+
     rivalHistoryHTML()+graduatesHTML()+
     '</div></section>'+
     '</div>';
@@ -5025,6 +5208,10 @@ function helpHTML(){
   sec("基本の流れ",
     '<p>毎週 <b>①投手 ②野手</b> の練習を選んで1週間進める。週末に試合がある週は練習のあと試合へ。黄色いバナーが「次にやること」。</p>'+
     '<p>目標は<b>夏の甲子園優勝</b>（センバツ優勝はクリアではない）。<b>警告3回で解任</b>。</p>')+
+  sec("連覇モード",
+    '<p>優勝しても終わらず、何年でも続けられる。<b>夏の甲子園優勝が連続した年数</b>が連覇数で、優勝できない夏に0へ戻る（ゲームは続く）。センバツ優勝は数えない。</p>'+
+    '<p>優勝するたびに<b>警戒度</b>が上がり、翌年の相手（特に地方大会・甲子園の上位校）が強くなり、維持費もかかる。優勝できない夏に警戒度は1下がる。連覇中は学校の成績目標も厳しい。</p>'+
+    '<p>通常モードで優勝したときは、クリアシートからそのまま連覇モードへ移れる（その優勝が1連覇目）。</p>')+
   sec("地方・施設・合宿",
     '<p><b>地方6つ</b>で資金・新入生・予選の相手と勝ち数・気候・遠征費が変わる（甲子園の相手は全国共通）。</p>'+
     '<p><b>施設7つ</b>（Lv1〜3）は練習効率・ケガ・やる気・新入生・スカウト成功率に効く。雨・雪は屋外練習の効果が落ち、室内練習場で軽減。</p>'+
@@ -5632,9 +5819,15 @@ function showGameOver(){
   showModal('<h2>解任… ゲームオーバー</h2>'+
     '<p>'+esc(G.gameOverReason||"警告が3回たまり解任された。")+'</p>'+
     (log? '<ul class="grow-list">'+log+'</ul>' : "")+
-    '<div class="chip-row"><span class="mini-chip">'+G.year+'年目</span>'+
+    '<div class="chip-row"><span class="mini-chip">監督 '+G.year+'年目</span>'+
     '<span class="mini-chip">通算 '+G.wins+'勝'+G.losses+'敗</span>'+
     '<span class="mini-chip">💰 '+G.funds+'万円</span></div>'+
+    (isDynasty()? '<div class="chip-row" style="margin-top:6px">'+
+      '<span class="mini-chip gold">最高 '+ensureDynasty().best+'連覇</span>'+
+      '<span class="mini-chip">通算優勝 '+ensureDynasty().titles+'回</span>'+
+      (ensureDynasty().titleYears.length
+        ? '<span class="mini-chip">優勝：'+ensureDynasty().titleYears.map(function(y){return y+"年目";}).join("、")+'</span>' : "")+
+      '</div><p class="sec-sub">連覇の記録は確定した。最高連覇記録は開始画面に残る。</p>' : "")+
     '<button class="big-btn" onclick="closeModal();resetToStart()">最初からやり直す</button>');
 }
 function showClearSheet(){
@@ -5658,12 +5851,74 @@ function showClearSheet(){
     '<p>'+esc(regionOf().name)+'の最短優勝記録：<b>'+((G.clearRecords&&G.clearRecords[G.regionId])||c.year)+'年目</b>'+
     (G.newRecord?'（記録更新！ 次はもっと早く優勝を目指そう）':'')+
     ' ／ 警告 '+G.warnings+'/3 ／ 施設平均Lv'+facilityAvg().toFixed(1)+'</p></div>'+
-    '<button class="big-btn" onclick="closeModal();resetToStart()">もう一度、最初から挑戦する</button>'+
-    '<div class="btn-row"><button class="sub-btn" onclick="closeModal()">クリアシートを閉じてチームを見る</button></div>');
+    '<button class="big-btn" onclick="convertToDynasty()">🏆 連覇モードで続ける<small>この優勝を1連覇目として、何連覇できるか挑戦</small></button>'+
+    '<div class="btn-row"><button class="sub-btn" onclick="closeModal();resetToStart()">もう一度、最初から挑戦する</button>'+
+    '<button class="sub-btn" onclick="closeModal()">クリアシートを閉じてチームを見る</button></div>');
 }
 
+function showSummerResult(){
+  var d=ensureDynasty(), r=d.lastSummer;
+  if(!r){ if(G.captainPending) showCaptainModal(); return; }
+  var title, body;
+  if(r.champion){
+    title=r.streakAfter>=2? "🏆 "+r.streakAfter+"連覇達成！！"
+      : d.titles<=1? "🏆 初優勝！！" : "🏆 甲子園優勝！！";
+    body=r.year+"年目の夏、決勝 "+esc(r.score)+" vs "+esc(r.opp)+(r.walkoff?"（サヨナラ勝ち）":"")+"。"+
+      (r.streakAfter>=2? "王座を守り切った。" : "ここから連覇への挑戦が始まる。")+
+      "来年は警戒度"+d.alert+"で、相手がさらに強くなる。";
+  }else if(r.streakBefore>=1){
+    title="連覇ストップ（"+r.streakBefore+"連覇で終了）";
+    body=r.year+"年目の夏は"+esc(r.stage)+"で敗退（"+esc(r.score)+" vs "+esc(r.opp)+"）。"+
+      "連覇はここまで。警戒度は"+d.alert+"に下がった。立て直して、また王座を目指そう。";
+  }else{
+    title="夏の結果";
+    body=r.year+"年目の夏は"+esc(r.stage)+"で敗退（"+esc(r.score)+" vs "+esc(r.opp)+"）。"+
+      (d.titles? "通算優勝"+d.titles+"回。もう一度、連覇に挑戦しよう。" : "初優勝は来年へ持ち越し。");
+  }
+  showModal('<div class="summer-result"><h2>'+title+'</h2>'+
+    '<p>'+body+'</p>'+
+    '<div class="chip-row">'+
+    '<span class="mini-chip gold">'+(d.streak>=1? d.streak+"連覇中" : "連覇 0")+'</span>'+
+    '<span class="mini-chip">最高 '+d.best+'連覇</span>'+
+    '<span class="mini-chip">通算優勝 '+d.titles+'回</span>'+
+    '<span class="mini-chip">監督 '+G.year+'年目</span>'+
+    (d.alert? '<span class="mini-chip warn">警戒度 '+d.alert+'</span>' : "")+
+    '</div>'+
+    (d.titleYears.length? '<p class="sec-sub">優勝した年：'+d.titleYears.map(function(y){return y+"年目";}).join("、")+'</p>' : "")+
+    '<button class="big-btn" onclick="closeSummerResult()">新チームで秋へ進む</button></div>');
+}
+function closeSummerResult(){
+  if(G&&G.dynasty) G.dynasty.summerResultPending=false;
+  closeModal(); render();
+  if(G&&G.captainPending) showCaptainModal();
+}
+function convertToDynasty(){
+  /* 通常モードで優勝したチームのまま連覇モードへ（その優勝が1連覇目） */
+  if(!G||G.gameOver) return;
+  var d=ensureDynasty();
+  G.mode="dynasty";
+  if(!d.titles){
+    var c=G.clearInfo||{year:G.year,finalScore:"",opp:"",walkoff:false};
+    d.streak=1; d.best=Math.max(d.best||0,1); d.titles=1;
+    if(d.titleYears.indexOf(c.year)<0) d.titleYears.push(c.year);
+    d.alert=Math.min(6,(d.alert||0)+1);
+    d.lastSummer={year:c.year,champion:true,streakBefore:0,streakAfter:1,
+      stage:"甲子園 決勝",score:c.finalScore||"",opp:c.opp||"",walkoff:!!c.walkoff};
+    G.dynastyRecords=G.dynastyRecords||{};
+    if(d.best>(G.dynastyRecords[G.regionId]||0)) G.dynastyRecords[G.regionId]=d.best;
+    if(d.best>(dynastyRecords[G.regionId]||0)) dynastyRecords[G.regionId]=d.best;
+  }
+  d.summerResultPending=true;
+  G.cleared=false;
+  addNews("連覇モードへ","甲子園優勝で終わらず、このチームのまま何連覇できるかに挑戦する。来年は警戒度"+d.alert+"で相手が強くなる。");
+  closeModal();
+  retireThirdYears();
+  view="home";
+  finishWeek();
+  showSummerResult();
+}
 function showRestartModal(){
-  showModal('<h2>最初からやり直しますか？</h2><p>今の進行（自動保存含む）は消えます。最短優勝記録は残ります。</p>'+
+  showModal('<h2>最初からやり直しますか？</h2><p>今の進行（自動保存含む）は消えます。最短優勝記録と最高連覇記録は残ります。</p>'+
     '<div class="btn-row"><button class="danger-btn" onclick="closeModal();resetToStart()">やり直す</button>'+
     '<button class="sub-btn" onclick="closeModal()">やめる</button></div>');
 }
@@ -5678,7 +5933,7 @@ function storageOK(){ try{ return !!window.localStorage; }catch(e){ return false
 function autosave(){
   if(!storageOK()){ saveState={status:"error",at:""}; return; }
   try{
-    window.localStorage.setItem(RECORDS_KEY,JSON.stringify(clearRecords||{}));
+    window.localStorage.setItem(RECORDS_KEY,JSON.stringify({clear:clearRecords||{},dynasty:dynastyRecords||{}}));
     if(G){
       window.localStorage.setItem(AUTOSAVE_KEY,encodeSave());
       var d=new Date();
@@ -5695,10 +5950,16 @@ function loadStoredRecords(){
   if(!storageOK()) return;
   try{
     var raw=window.localStorage.getItem(RECORDS_KEY);
-    if(raw){ var rec=JSON.parse(raw); REGIONS.forEach(function(r){
-      var v=Math.floor(Number(rec[r.id])||0);
+    if(!raw) return;
+    var rec=JSON.parse(raw);
+    var clearIn=(rec&&rec.clear&&typeof rec.clear==="object")? rec.clear : rec; /* 旧形式は最短記録そのもの */
+    var dynIn=(rec&&rec.dynasty&&typeof rec.dynasty==="object")? rec.dynasty : {};
+    REGIONS.forEach(function(r){
+      var v=Math.floor(Number(clearIn[r.id])||0);
       if(v>=1&&(!clearRecords[r.id]||v<clearRecords[r.id])) clearRecords[r.id]=v;
-    }); }
+      var dv=Math.floor(Number(dynIn[r.id])||0);
+      if(dv>=1&&dv>(dynastyRecords[r.id]||0)) dynastyRecords[r.id]=dv;
+    });
   }catch(e){}
 }
 function peekAutosave(){
@@ -5710,7 +5971,8 @@ function peekAutosave(){
     var data=sanitizeLoaded(decodeSave(code));
     if(!data||!data.G) return null;
     resumeInfo={school:data.G.school, year:data.G.year, week:data.G.week,
-      regionId:data.G.regionId, cleared:!!data.G.cleared, gameOver:!!data.G.gameOver};
+      regionId:data.G.regionId, cleared:!!data.G.cleared, gameOver:!!data.G.gameOver,
+      mode:data.G.mode, streak:(data.G.dynasty? data.G.dynasty.streak||0 : 0)};
     return resumeInfo;
   }catch(e){ return null; }
 }
@@ -5737,6 +5999,9 @@ function applyLoadedData(data){
     var v=G.clearRecords[r.id];
     if(v&&(!clearRecords[r.id]||v<clearRecords[r.id])) clearRecords[r.id]=v;
     else if(clearRecords[r.id]) G.clearRecords[r.id]=clearRecords[r.id];
+    var dv=(G.dynastyRecords||{})[r.id];
+    if(dv&&dv>(dynastyRecords[r.id]||0)) dynastyRecords[r.id]=dv;
+    else if(dynastyRecords[r.id]){ G.dynastyRecords=G.dynastyRecords||{}; G.dynastyRecords[r.id]=dynastyRecords[r.id]; }
   });
   var maxId=0; G.players.forEach(function(pl){ if(pl.id>maxId)maxId=pl.id; });
   (G.scoutedPlayers||[]).forEach(function(pl){ if(pl.id>maxId)maxId=pl.id; });
@@ -5747,6 +6012,7 @@ function applyLoadedData(data){
   closeModal(); render(); window.scrollTo(0,0);
   if(G.cleared) showClearSheet();
   else if(G.gameOver) showGameOver();
+  else if(isDynasty()&&ensureDynasty().summerResultPending&&!M) showSummerResult();
   else if(G.captainPending&&!M) showCaptainModal();
 }
 /* ---------- セーブ／ロード（コード方式） ---------- */
@@ -5977,6 +6243,37 @@ function sanitizeLoaded(data){
   g.quitLog=(Array.isArray(g.quitLog)?g.quitLog:[]).slice(0,10).map(function(v){return clamp(Math.floor(num(v,0)),0,999999);});
   g.gameOverReason=str(g.gameOverReason,"");
   g.lastFacilityMessage=str(g.lastFacilityMessage,"");
+  /* 連覇モード（旧セーブに無ければ通常モード） */
+  g.mode=oneOf(g.mode,["normal","dynasty"],"normal");
+  var dynIn=(g.dynasty&&typeof g.dynasty==="object")?g.dynasty:{};
+  var titleYears=(Array.isArray(dynIn.titleYears)?dynIn.titleYears:[]).slice(0,200)
+    .map(function(v){return clamp(Math.floor(num(v,0)),0,999);})
+    .filter(function(v,i,a){return v>=1&&a.indexOf(v)===i;})
+    .sort(function(a,b){return a-b;});
+  var lastSummer=null;
+  if(dynIn.lastSummer&&typeof dynIn.lastSummer==="object"){
+    var ls=dynIn.lastSummer;
+    lastSummer={year:clamp(Math.floor(num(ls.year,g.year)),1,999),champion:!!ls.champion,
+      streakBefore:clamp(Math.floor(num(ls.streakBefore,0)),0,999),
+      streakAfter:clamp(Math.floor(num(ls.streakAfter,0)),0,999),
+      stage:str(ls.stage,""),score:str(ls.score,""),opp:str(ls.opp,""),walkoff:!!ls.walkoff};
+  }
+  g.dynasty={
+    streak:clamp(Math.floor(num(dynIn.streak,0)),0,999),
+    best:clamp(Math.floor(num(dynIn.best,0)),0,999),
+    titles:Math.max(clamp(Math.floor(num(dynIn.titles,0)),0,999),titleYears.length),
+    titleYears:titleYears,
+    alert:clamp(Math.floor(num(dynIn.alert,0)),0,6),
+    lastSummer:lastSummer,
+    summerResultPending:!!dynIn.summerResultPending&&!!lastSummer
+  };
+  if(g.dynasty.best<g.dynasty.streak) g.dynasty.best=g.dynasty.streak;
+  var dynRecIn=(g.dynastyRecords&&typeof g.dynastyRecords==="object")?g.dynastyRecords:{};
+  g.dynastyRecords={};
+  REGIONS.forEach(function(r){
+    var v=Math.floor(num(dynRecIn[r.id],0));
+    if(v>=1&&v<=999) g.dynastyRecords[r.id]=v;
+  });
   g.newRecord=!!g.newRecord;
   var recIn=(g.clearRecords&&typeof g.clearRecords==="object")?g.clearRecords:{};
   g.clearRecords={};
@@ -6121,11 +6418,12 @@ function loadFromCode(){
 function setView(v){ view=v; render(); window.scrollTo(0,0); }
 function selUni(i){ ui.uniIdx=i; render(); }
 function selRegion(i){ ui.regionIdx=i; render(); }
+function selMode(m){ ui.mode=(m==="dynasty"?"dynasty":"normal"); render(); }
 function startGameUI(){
   if(!actOnce("start",500)) return;
   var school=(ui.schoolInput||"").trim()||"青空高校";
   var c=UNI_COLORS[ui.uniIdx];
-  newGame(school,c.hex,c.name,REGIONS[ui.regionIdx].id);
+  newGame(school,c.hex,c.name,REGIONS[ui.regionIdx].id,ui.mode);
   render(); window.scrollTo(0,0);
   showCaptainModal();
 }
